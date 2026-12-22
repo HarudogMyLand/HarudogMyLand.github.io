@@ -1,0 +1,11 @@
+{%- comment -%}Returns language_posts, preserving source order and an explicitly empty list.{%- endcomment -%}
+{%- capture requested_post_language -%}{%- include document-language.html document=page -%}{%- endcapture -%}
+{%- assign language_posts = "" | split: "" -%}
+{%- assign language_post_source = include.posts -%}
+{%- if language_post_source == nil -%}{%- assign language_post_source = site.posts -%}{%- endif -%}
+{%- for language_post in language_post_source -%}
+  {%- capture candidate_post_language -%}{%- include document-language.html document=language_post -%}{%- endcapture -%}
+  {%- if candidate_post_language == requested_post_language -%}
+    {%- assign language_posts = language_posts | push: language_post -%}
+  {%- endif -%}
+{%- endfor -%}

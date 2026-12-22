@@ -1,0 +1,20 @@
+{%- comment -%}Explicit metadata wins; otherwise use an uppercase filename suffix, then English.{%- endcomment -%}
+{%- assign document_language = include.document.lang | default: "" | strip -%}
+{%- if document_language == "" -%}
+  {%- assign document_stem = include.document.path | split: '/' | last | split: '.' | first -%}
+  {%- assign document_suffix = document_stem | split: '-' | last -%}
+  {%- assign document_uppercase_suffix = document_suffix | upcase -%}
+  {%- assign document_lowercase_suffix = document_suffix | downcase -%}
+  {%- if document_suffix == document_uppercase_suffix and document_suffix != document_lowercase_suffix -%}
+    {%- assign document_language = document_suffix -%}
+  {%- endif -%}
+{%- endif -%}
+{%- assign document_language = document_language | default: 'en' | downcase | replace: '_', '-' -%}
+{%- assign document_primary_language = document_language | split: '-' | first -%}
+{%- case document_primary_language -%}
+  {%- when 'cn', 'zh' -%}zh-CN
+  {%- when 'jp', 'ja' -%}ja
+  {%- when 'kr', 'ko' -%}ko
+  {%- when '' -%}en
+  {%- else -%}{{- document_primary_language -}}
+{%- endcase -%}
