@@ -5,6 +5,9 @@ body.blog-post {
 }
 .bare-post-columns { display: none; }
 .blog-theme-toolbar {
+  // Keep the menu above positioned hero content in every presentation style.
+  position: relative;
+  z-index: 10;
   display: flex;
   justify-content: flex-end;
   margin-bottom: 1rem;

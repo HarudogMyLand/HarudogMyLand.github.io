@@ -27,7 +27,7 @@
 
   function setTheme(theme) {
     var defaultTheme = 'tutorial';
-    var selectedTheme = labels[theme] ? theme : defaultTheme;
+    var selectedTheme = Object.prototype.hasOwnProperty.call(labels, theme) ? theme : defaultTheme;
 
     document.body.setAttribute('data-blog-theme', selectedTheme);
     setStoredValue(storageKey, selectedTheme);
@@ -44,12 +44,15 @@
     }));
   }
 
-  document.addEventListener('DOMContentLoaded', function() {
-    if (!isBlogPage()) {
-      return;
-    }
-
+  function restoreTheme() {
+    if (!isBlogPage()) return;
     setTheme(getStoredValue(storageKey));
+  }
+
+  function init() {
+    if (!isBlogPage()) return;
+
+    restoreTheme();
     Array.prototype.forEach.call(document.querySelectorAll('[data-blog-theme-choice]'), function(choice) {
       choice.addEventListener('click', function() {
         setTheme(choice.value);
@@ -59,5 +62,17 @@
         }
       });
     });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+
+  // A page restored from the back/forward cache does not run DOMContentLoaded.
+  window.addEventListener('pageshow', restoreTheme);
+  window.addEventListener('storage', function(event) {
+    if (event.key === storageKey || event.key === null) restoreTheme();
   });
 })();
