@@ -1,8 +1,7 @@
 (function() {
-  var defaultLanguage = 'EH';
+  var defaultLanguage = 'EN';
   var languageLabels = {
     CN: '中文',
-    EH: 'English',
     EN: 'English',
     DE: 'Deutsch',
     ES: 'Español',
@@ -11,13 +10,8 @@
     KR: '한국어',
     RU: 'Русский'
   };
-  // Codes shown to visitors; "EH" is an internal suffix, not a real language code.
-  var languageDisplayCodes = {
-    EH: 'EN'
-  };
   var languageHtml = {
     CN: 'zh-CN',
-    EH: 'en',
     EN: 'en',
     DE: 'de',
     ES: 'es',
@@ -26,10 +20,6 @@
     KR: 'ko',
     RU: 'ru'
   };
-
-  function displayCode(language) {
-    return languageDisplayCodes[language] || language;
-  }
 
   function readPreference() {
     try {
@@ -176,7 +166,7 @@
       option.dataset.languageOption = language;
       option.setAttribute('aria-pressed', language === currentLanguage ? 'true' : 'false');
       option.innerHTML = '<b></b><span></span>';
-      option.querySelector('b').textContent = displayCode(language);
+      option.querySelector('b').textContent = language;
       option.querySelector('span').textContent = languageLabels[language] || language;
       option.addEventListener('click', function() {
         writePreference(language);
@@ -189,7 +179,7 @@
     });
 
     if (currentLabel) {
-      currentLabel.textContent = displayCode(currentLanguage);
+      currentLabel.textContent = currentLanguage;
       currentLabel.title = languageLabels[currentLanguage] || currentLanguage;
     }
 

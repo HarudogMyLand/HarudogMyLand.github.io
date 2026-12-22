@@ -13,7 +13,6 @@ main:
     translations:
       EN: "Publications"
       CN: "出版物"
-      EH: "Publications"
 
   # - title: "Teaching"
   #   url: /teaching/    
@@ -24,14 +23,12 @@ main:
     translations:
       EN: "Blog Posts"
       CN: "博客文章"
-      EH: "Blog Posts"
     
   - title: "CV"
     url: /cv/
     translations:
       EN: "CV"
       CN: "个人简历"
-      EH: "CV"
     
   # - title: "Note"
   #   url: /note/ 
@@ -41,4 +38,3 @@ main:
     translations:
       EN: "Archive"
       CN: "归档"
-      EH: "Archive"
