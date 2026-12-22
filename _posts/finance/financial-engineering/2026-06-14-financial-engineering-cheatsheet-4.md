@@ -1,4 +1,5 @@
 ---
+lang: zh-CN
 title: "远期与期货运用 · Cheat Sheet"
 date: 2026-06-14
 excerpt: "多头套保：担心价格上涨，锁定未来买入价格"

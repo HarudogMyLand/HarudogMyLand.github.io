@@ -1,4 +1,5 @@
 ---
+lang: zh-CN
 title: "金融工程概述 · Cheat Sheet"
 date: 2026-06-14
 excerpt: "金融市场三个主体：套期保值者、套利者与投机者"

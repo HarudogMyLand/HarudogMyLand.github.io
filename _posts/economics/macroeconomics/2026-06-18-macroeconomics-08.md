@@ -1,4 +1,5 @@
 ---
+lang: zh-CN
 title: "宏观经济学-IS-LM-PC 模型"
 date: 2026-06-18
 excerpt: "IS-LM-PC 模型是一个整合模型，讨论经济如何从短期波动回归到“自然率”水平。"

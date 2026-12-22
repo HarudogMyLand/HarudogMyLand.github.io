@@ -1,4 +1,5 @@
 ---
+lang: zh-CN
 title: "远期与期货定价 · Cheat Sheet"
 date: 2026-06-14
 excerpt: "远期合约中规定的未来交易价格被称为交易价格"

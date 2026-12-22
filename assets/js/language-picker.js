@@ -21,6 +21,11 @@
     RU: 'ru'
   };
 
+  function languageCode(value) {
+    var primary = String(value || '').replace(/_/g, '-').split('-')[0].toUpperCase();
+    return { ZH: 'CN', JA: 'JP', KO: 'KR' }[primary] || primary;
+  }
+
   function readPreference() {
     try {
       return window.localStorage.getItem('siteLanguage');
@@ -111,7 +116,7 @@
       return {
         sourceKey: source.key,
         urlKey: url.key,
-        language: source.language === defaultLanguage && url.language !== defaultLanguage ? url.language : source.language,
+        language: languageCode(entry.lang) || (source.language === defaultLanguage && url.language !== defaultLanguage ? url.language : source.language),
         hasLanguageSuffix: source.hasLanguageSuffix,
         url: entry.url
       };
@@ -120,7 +125,7 @@
     var pageDocuments = documents.filter(function(documentEntry) {
       return documentEntry.sourceKey === sourceInfo.key;
     });
-    var currentLanguage = sourceInfo.language;
+    var currentLanguage = languageCode(picker.getAttribute('data-language')) || sourceInfo.language;
     var currentDocument = pageDocuments.find(function(documentEntry) {
       return documentEntry.language === currentLanguage;
     });

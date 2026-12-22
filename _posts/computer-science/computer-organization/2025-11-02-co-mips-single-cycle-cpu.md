@@ -1,4 +1,5 @@
 ---
+lang: zh-CN
 title: "MIPS 单周期微处理器设计"
 date: 2025-11-02
 excerpt: "P3 单周期 CPU 的阅读资料与在 Logisim 中的设计过程。"

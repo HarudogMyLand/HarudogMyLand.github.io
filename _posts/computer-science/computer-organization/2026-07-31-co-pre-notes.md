@@ -1,4 +1,5 @@
 ---
+lang: zh-CN
 title: "Copre的杂谈"
 date: 2026-07-31
 excerpt: "Pre 阶段的 Logisim 与 Verilog 参考资料汇总。"

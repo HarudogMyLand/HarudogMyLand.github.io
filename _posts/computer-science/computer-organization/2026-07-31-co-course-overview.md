@@ -1,4 +1,5 @@
 ---
+lang: zh-CN
 title: "CO课程做什么"
 date: 2026-07-31
 excerpt: "计算机组成课程的一个概述"

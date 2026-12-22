@@ -1,4 +1,5 @@
 ---
+lang: zh-CN
 title: "关于 MIPS 的一些闲话"
 date: 2026-07-25
 excerpt: "P2 MIPS 汇编课下参考资料与考察重点：内存访问、地址跳转等。"

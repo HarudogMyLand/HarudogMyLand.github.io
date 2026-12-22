@@ -3,7 +3,9 @@
   Text comes from _data/blog_i18n.yml, behaviour from assets/js/archive-hub.js.
 {% endcomment %}
 {% include base_path %}
-{% assign lang = page.lang | default: "en" %}
+{% capture lang %}{% include document-language.html document=page %}{% endcapture %}
+{% include language-posts.html posts=site.posts %}
+{% assign archive_posts = language_posts %}
 {% assign i18n = site.data.blog_i18n[lang] | default: site.data.blog_i18n.en %}
 {% assign t = i18n.archive %}
 
@@ -85,7 +87,7 @@
         <div class="archive-category-strip" data-category-track>
           {% for category in site.data.archive_categories %}
             {% assign category_count = 0 %}
-            {% for post in site.posts %}
+            {% for post in archive_posts %}
               {% assign category_match = false %}
               {% if category.columns %}
                 {% for column_key in category.columns %}
@@ -144,7 +146,9 @@
       {% endfor %}
       {% for i in (1..archive_tags_max) reversed %}
         {% for tag in site.tags %}
-          {% if tag[1].size == i %}
+          {% assign archive_tag_count = 0 %}
+          {% for post in archive_posts %}{% if post.tags contains tag[0] %}{% assign archive_tag_count = archive_tag_count | plus: 1 %}{% endif %}{% endfor %}
+          {% if archive_tag_count == i %}
             <button type="button" class="archive-category-tag" data-category-tag="{{ tag[0] | downcase | escape }}">
               {{ tag[0] }} <span>{{ i }}</span>
             </button>
@@ -166,7 +170,7 @@
 
           <div class="archive-category-panel__posts">
             {% assign has_category_posts = false %}
-            {% for post in site.posts %}
+            {% for post in archive_posts %}
               {% assign category_match = false %}
               {% if category.columns %}
                 {% for column_key in category.columns %}
@@ -225,7 +229,7 @@
 
 <script type="application/json" id="archive-post-data">
 [
-  {% for post in site.posts %}
+  {% for post in archive_posts %}
     {
       "title": {{ post.title | jsonify }},
       "url": {{ post.url | relative_url | jsonify }},

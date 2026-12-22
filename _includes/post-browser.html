@@ -1,7 +1,9 @@
 {% comment %}Shared, progressively enhanced post list for the home and column pages.{% endcomment %}
 {% assign browser_posts = include.posts %}
 {% if browser_posts == nil %}{% assign browser_posts = site.posts %}{% endif %}
-{% assign browser_lang = page.lang | default: "en" %}
+{% include language-posts.html posts=browser_posts %}
+{% assign browser_posts = language_posts %}
+{% capture browser_lang %}{% include document-language.html document=page %}{% endcapture %}
 {% assign browser_i18n = site.data.blog_i18n[browser_lang] | default: site.data.blog_i18n.en %}
 {% assign browser_text = browser_i18n.browser %}
 <div class="post-browser" data-post-browser data-page-size="10">
@@ -17,7 +19,10 @@
         <select data-post-column aria-label="{{ browser_text.column }}">
           <option value="">{{ browser_text.all_columns }}</option>
           {% for column in site.data.blog_columns %}
+            {% assign browser_column_posts = browser_posts | where_exp: "post", "post.columns contains column.key" %}
+            {% if browser_column_posts.size > 0 %}
             <option value="{{ column.key | escape }}">{{ column[browser_i18n.title_field] | default: column.title }}</option>
+            {% endif %}
           {% endfor %}
         </select>
       </label>
@@ -78,7 +83,9 @@
             <div class="post-browser__columns">
               {% for key in post.columns %}
                 {% assign post_column = site.data.blog_columns | where: "key", key | first %}
-                <a href="{{ '/columns/' | append: key | append: '/' | relative_url }}">{{ post_column[browser_i18n.title_field] | default: post_column.title | default: key }}</a>
+                {% assign browser_column_url = '/columns/' | append: key | append: '/' %}
+                {% if browser_lang == 'zh-CN' %}{% assign browser_column_url = '/columns/' | append: key | append: '-CN/' %}{% endif %}
+                <a href="{{ browser_column_url | relative_url }}">{{ post_column[browser_i18n.title_field] | default: post_column.title | default: key }}</a>
               {% endfor %}
             </div>
           </div>

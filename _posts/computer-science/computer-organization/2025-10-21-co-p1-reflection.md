@@ -1,4 +1,5 @@
 ---
+lang: zh-CN
 title: "P1 课上上机总结"
 date: 2025-10-21
 excerpt: "P1 上机考察 Verilog HDL 的基本使用，组合逻辑与时序电路的相关测试。"

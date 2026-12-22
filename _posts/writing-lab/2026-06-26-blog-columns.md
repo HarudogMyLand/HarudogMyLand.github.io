@@ -1,4 +1,5 @@
 ---
+lang: zh-CN
 title: 'How I Added Columns To My Blog'
 date: 2026-06-26
 excerpt: "A short note on the new blog column system, its implementation, and how to use it."

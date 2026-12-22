@@ -2,11 +2,12 @@
 {% if page.lang == "zh-CN" %}
   {% assign language_picker_is_cn = true %}
 {% endif %}
-<details class="language-picker" data-language-picker data-language-source="{{ page.path | escape }}" data-language-index="{{ '/assets/data/language-documents.json' | relative_url }}?v={{ site.time | date: '%s' }}">
+{% capture picker_language %}{% include document-language.html document=page %}{% endcapture %}
+<details class="language-picker" data-language-picker data-language="{{ picker_language }}" data-language-source="{{ page.path | escape }}" data-language-index="{{ '/assets/data/language-documents.json' | relative_url }}?v={{ site.time | date: '%s' }}">
   <summary aria-label="{% if language_picker_is_cn %}选择语言{% else %}Choose language{% endif %}">
     <i class="fas fa-language" aria-hidden="true"></i>
     <span class="language-picker__label">{% if language_picker_is_cn %}语言{% else %}Language{% endif %}</span>
-    <b data-language-current>EN</b>
+    <b data-language-current>{% if picker_language == 'zh-CN' %}CN{% elsif picker_language == 'ja' %}JP{% elsif picker_language == 'ko' %}KR{% else %}{{ picker_language | upcase }}{% endif %}</b>
   </summary>
   <div class="language-picker__menu">
     <p>{% if language_picker_is_cn %}选择语言{% else %}Choose language{% endif %}</p>

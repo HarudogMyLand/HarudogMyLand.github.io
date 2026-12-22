@@ -4,7 +4,7 @@ layout: archive
 
 {% assign column = site.data.blog_columns | where: "key", page.column_key | first %}
 {% assign column_posts = site.posts | where_exp: "post", "post.columns contains page.column_key" %}
-{% assign column_lang = page.lang | default: "en" %}
+{% capture column_lang %}{% include document-language.html document=page %}{% endcapture %}
 {% assign column_i18n = site.data.blog_i18n[column_lang] | default: site.data.blog_i18n.en %}
 
 <div class="blog-theme-toolbar">

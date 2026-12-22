@@ -1,4 +1,5 @@
 ---
+lang: zh-CN
 title: 'Building an Obsidian-like Knowledge Graph for My Blog'
 date: 2026-06-26
 excerpt: "How the blog knowledge graph is generated, rendered, searched, zoomed, and connected to columns and tags."

@@ -1,5 +1,7 @@
 {% include base_path %}
-{% assign lang = page.lang | default: "en" %}
+{% capture lang %}{% include document-language.html document=page %}{% endcapture %}
+{% include language-posts.html posts=site.posts %}
+{% assign home_posts = language_posts %}
 {% assign i18n = site.data.blog_i18n[lang] | default: site.data.blog_i18n.en %}
 {% assign t = i18n.home %}
 
@@ -12,10 +14,10 @@
     <h1>{{ t.title }}</h1>
     <p class="blog-home__summary">{{ t.summary }}</p>
   </header>
-  <section class="blog-home__section" aria-labelledby="blog-heatmap-title" data-blog-heatmap data-post-dates="{% for post in site.posts %}{{ post.date | date: '%Y-%m-%d' }}{% unless forloop.last %},{% endunless %}{% endfor %}">
+  <section class="blog-home__section" aria-labelledby="blog-heatmap-title" data-blog-heatmap data-post-dates="{% for post in home_posts %}{{ post.date | date: '%Y-%m-%d' }}{% unless forloop.last %},{% endunless %}{% endfor %}">
     <div class="blog-home__section-head">
       <h2 id="blog-heatmap-title">{{ t.activity_title }}</h2>
-      <span>{{ site.posts | size }} {{ i18n.posts_unit }}</span>
+      <span>{{ home_posts | size }} {{ i18n.posts_unit }}</span>
     </div>
     <div class="blog-heatmap-tabs" aria-label="{{ t.period_label }}">
       <button type="button" class="blog-heatmap-tab" data-heatmap-view="year" aria-pressed="false">{{ t.year }}</button>
@@ -42,7 +44,7 @@
       <h2 id="blog-post-list-title">{{ t.posts_title }}</h2>
       <span>{{ t.posts_hint }}</span>
     </div>
-    {% include post-browser.html posts=site.posts %}
+    {% include post-browser.html posts=home_posts %}
   </section>
   <section class="blog-home__section" aria-labelledby="blog-columns-title">
     <div class="blog-home__section-head">
@@ -51,14 +53,17 @@
     </div>
     <div class="blog-column-grid">
       {% for column in site.data.blog_columns %}
-        {% assign column_posts = site.posts | where_exp: "post", "post.columns contains column.key" %}
+        {% assign column_posts = home_posts | where_exp: "post", "post.columns contains column.key" %}
+        {% if column_posts.size > 0 %}
         {% assign column_url = '/columns/' | append: column.key | append: '/' %}
+        {% if lang == 'zh-CN' %}{% assign column_url = '/columns/' | append: column.key | append: '-CN/' %}{% endif %}
         <a class="blog-column-card" href="{{ column_url | relative_url }}">
           <i class="{{ column.icon | default: 'fas fa-folder-open' }}" aria-hidden="true"></i>
           <strong>{{ column[i18n.title_field] | default: column.title }}</strong>
           <span>{{ column_posts | size }} {{ i18n.posts_unit }}</span>
           <em>{{ column[i18n.description_field] | default: column.description }}</em>
         </a>
+        {% endif %}
       {% endfor %}
     </div>
   </section>

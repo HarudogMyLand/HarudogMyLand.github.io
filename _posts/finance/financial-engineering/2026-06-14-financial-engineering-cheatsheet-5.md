@@ -1,4 +1,5 @@
 ---
+lang: zh-CN
 title: "股指期货、外汇远期、利率远期与利率期货 · Cheat Sheet"
 date: 2026-06-14
 excerpt: "S&P500，沪深300，恒生指数……"

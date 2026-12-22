@@ -1,4 +1,5 @@
 ---
+lang: zh-CN
 title: "远期期货概述 · Cheat Sheet"
 date: 2026-06-14
 excerpt: "金融远期与金融期货的定义、多头与空头，以及远期与期货的区别对比。"

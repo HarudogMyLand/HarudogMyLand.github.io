@@ -20,7 +20,8 @@ layout: compress
 {% endif %}
 
 <!doctype html>
-<html lang="{{ site.locale | slice: 0,2 }}" class="no-js"{% if site.site_theme == "dark" %} data-theme="dark"{% endif %}>
+{% capture page_language %}{% include document-language.html document=page %}{% endcapture %}
+<html lang="{{ page_language }}" class="no-js"{% if site.site_theme == "dark" %} data-theme="dark"{% endif %}>
   <head>
     {% include head.html %}
     {% include head/custom.html %}

@@ -33,6 +33,7 @@ _posts/
 ---
 title: "消费者理论"
 date: 2027-01-10
+lang: zh-CN
 excerpt: "消费者选择与预算约束。"
 columns:
   - microeconomics
@@ -70,6 +71,15 @@ Jekyll 自动递归发现文章。目录应位于 `_posts/` 里面，不要改�
 
 中文文案位于 `_data/blog_i18n.yml` 的 `zh-CN.browser`，英文位于 `en.browser`。
 页面用 `lang: zh-CN` 选择中文。
+
+文章与页面使用同一套语言规则：优先读取 front matter 的 `lang`，其次识别文件名末尾大写的 `-CN`、`-EN` 等语言后缀；都未提供时按英文处理。
+`zh`、`CN`、`zh-CN` 归为中文，`en`、`EN`、`en-US` 归为英文。英文标题不代表正文是英文。
+现有中文正文文章均已补充 `lang: zh-CN`；新文章应显式填写 `lang: en` 或 `lang: zh-CN`。
+这不是自动正文语言检测：语言归属由元数据或后缀声明，可直接修改 `lang` 纠正。
+
+博客首页、热力图、标签数量、专栏数量与专栏页、文章底部专栏列表，以及归档页仅使用当前语言的文章。
+中文专栏页位于 `/columns/<key>-CN/`，英文版本位于 `/columns/<key>/`，语言菜单可以互相切换。
+某语言没有文章时显示空结果，不回退到其他语言；关闭 JavaScript 也遵循同样规则。
 
 ## 侧边栏与布局
 

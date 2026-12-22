@@ -1,4 +1,5 @@
 ---
+lang: zh-CN
 title: "MIPS 的原理与实现"
 date: 2026-07-25
 excerpt: "面向计算机系统的 MIPS 汇编：汇编语言的层次定位、MARS 模拟器与指令系统。"
