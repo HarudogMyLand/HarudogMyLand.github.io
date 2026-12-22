@@ -4,20 +4,18 @@ layout: archive
 
 {% assign column = site.data.blog_columns | where: "key", page.column_key | first %}
 {% assign column_posts = site.posts | where_exp: "post", "post.columns contains page.column_key" %}
+{% assign column_lang = page.lang | default: "en" %}
+{% assign column_i18n = site.data.blog_i18n[column_lang] | default: site.data.blog_i18n.en %}
 
 <div class="blog-theme-toolbar">
   {% include blog-theme-picker.html id="blog-column-theme-choice" %}
 </div>
 
 <article class="blog-column-page">
-  <p><a href="{{ '/year-archive/' | relative_url }}">← All blog posts</a></p>
-  <h1>{% if column %}{{ column.title }}{% else %}{{ page.column_key }}{% endif %}</h1>
-  {% if column and column.description %}<p>{{ column.description }}</p>{% endif %}
-  <ul>
-    {% for post in column_posts %}
-      <li><a href="{{ post.url | relative_url }}">{{ post.title }}</a></li>
-    {% else %}
-      <li>No posts yet.</li>
-    {% endfor %}
-  </ul>
+  {% assign column_home = '/year-archive/' %}
+  {% if column_lang == 'zh-CN' %}{% assign column_home = '/year-archive-CN/' %}{% endif %}
+  <p><a href="{{ column_home | relative_url }}">← {{ column_i18n.browser.all_posts }}</a></p>
+  <h1>{% if column %}{{ column[column_i18n.title_field] | default: column.title }}{% else %}{{ page.column_key }}{% endif %}</h1>
+  {% if column %}<p>{{ column[column_i18n.description_field] | default: column.description }}</p>{% endif %}
+  {% include post-browser.html posts=column_posts column=page.column_key %}
 </article>

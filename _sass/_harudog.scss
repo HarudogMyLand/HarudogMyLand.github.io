@@ -759,11 +759,6 @@ body.blog-archive[data-blog-theme="tutorial"] {
   clear: both;
 }
 
-.blog-graph__node-link,
-.blog-graph__node-link:hover {
-  text-decoration: none;
-}
-
 @media (min-width: 900px) {
   .blog-heatmap--month {
     grid-template-columns: repeat(12, minmax(0, 1fr));
@@ -893,20 +888,7 @@ body[data-blog-theme="tutorial"] .blog-home__section-head span {
   font-size: 0.72rem;
 }
 
-/* Inputs and small controls share one outline style. */
-body[data-blog-theme="tutorial"] .blog-graph__search {
-  border: 1px solid var(--k-line);
-  border-radius: 999px;
-  background: var(--k-paper);
-}
-
-body[data-blog-theme="tutorial"] .blog-graph__search:focus-within {
-  border-color: var(--k-accent);
-}
-
-body[data-blog-theme="tutorial"] .blog-heatmap-tab,
-body[data-blog-theme="tutorial"] .blog-tag-filter__button,
-body[data-blog-theme="tutorial"] .blog-graph__controls button {
+body[data-blog-theme="tutorial"] .blog-heatmap-tab {
   border: 1px solid var(--k-line);
   border-radius: 999px;
   background: transparent;
@@ -914,28 +896,16 @@ body[data-blog-theme="tutorial"] .blog-graph__controls button {
   font-family: var(--k-font-body);
 }
 
-body[data-blog-theme="tutorial"] .blog-graph__controls button {
-  min-width: 2.25rem;
-}
-
-body[data-blog-theme="tutorial"] .blog-heatmap-tab:hover,
-body[data-blog-theme="tutorial"] .blog-tag-filter__button:hover,
-body[data-blog-theme="tutorial"] .blog-graph__controls button:hover {
+body[data-blog-theme="tutorial"] .blog-heatmap-tab:hover {
   border-color: var(--k-ink);
   background: transparent;
   color: var(--k-ink-strong);
 }
 
-body[data-blog-theme="tutorial"] .blog-heatmap-tab.is-active,
-body[data-blog-theme="tutorial"] .blog-tag-filter__button.is-active {
+body[data-blog-theme="tutorial"] .blog-heatmap-tab.is-active {
   border-color: var(--k-ink);
   background: var(--k-ink);
   color: var(--k-paper);
-}
-
-body[data-blog-theme="tutorial"] .blog-tag-filter__button span {
-  color: inherit;
-  opacity: 0.65;
 }
 
 /* Heatmap ramp in the avatar's tear blue. */
@@ -973,53 +943,6 @@ html body[data-blog-theme="tutorial"] .blog-heatmap__legend i[data-level="4"] {
   background: var(--k-heat-4);
   color: var(--k-heat-ink-high);
 }
-
-/* Knowledge graph: ink on paper. */
-body[data-blog-theme="tutorial"] .blog-graph {
-  --graph-color-1: #2d6aa8;
-  --graph-color-2: #c4621d;
-  --graph-color-3: #4f8a5b;
-  --graph-color-4: #7a5aa6;
-  --graph-color-5: #b0433f;
-  --graph-color-6: #2f8a8a;
-  --graph-color-7: #8a7a2f;
-  background: transparent;
-}
-
-body[data-blog-theme="tutorial"] .blog-graph__canvas {
-  border: 1px solid var(--k-line);
-  border-radius: var(--k-radius-lg);
-  background:
-    radial-gradient(var(--k-line) 1px, transparent 1px) 0 0 / 18px 18px,
-    var(--k-paper);
-}
-
-body[data-blog-theme="tutorial"] .blog-graph__node circle {
-  stroke: var(--k-paper);
-  filter: none;
-}
-
-body[data-blog-theme="tutorial"] .blog-graph__node-label {
-  fill: var(--k-ink);
-}
-
-body[data-blog-theme="tutorial"] .blog-graph__inspector {
-  border: 1px solid var(--k-line);
-  border-radius: var(--k-radius-lg);
-  background: transparent;
-}
-
-body[data-blog-theme="tutorial"] .blog-graph__switch-track {
-  border-radius: 999px;
-}
-
-body[data-blog-theme="tutorial"] .blog-graph__switch-track::after {
-  border-radius: 50%;
-  background: var(--k-paper);
-}
-
-/* Post list. */
-body[data-blog-theme="tutorial"] .blog-year-heading,
 .blog-archive .archive__subtitle {
   border-bottom: 0;
   color: var(--k-warm);
@@ -1573,16 +1496,8 @@ body.blog-post .blog-column-affiliation__post.is-current {
   color: inherit;
 }
 
-/* Mobile blog hero: the flex-basis of the search boxes turned into height
-   once the row became a column, stretching them to 200–380px. */
+
 @media (max-width: 768px) {
-  .blog-home__hero-tools,
-  .blog-graph__search,
-  .blog-graph__search--hero {
-    flex: 0 0 auto;
-    height: auto;
-    min-width: 0;
-  }
 
   body[data-blog-theme="tutorial"] .blog-home__hero,
   body[data-blog-theme="tutorial"] .blog-home__section {

@@ -1,0 +1,94 @@
+{% comment %}Shared, progressively enhanced post list for the home and column pages.{% endcomment %}
+{% assign browser_posts = include.posts %}
+{% if browser_posts == nil %}{% assign browser_posts = site.posts %}{% endif %}
+{% assign browser_lang = page.lang | default: "en" %}
+{% assign browser_i18n = site.data.blog_i18n[browser_lang] | default: site.data.blog_i18n.en %}
+{% assign browser_text = browser_i18n.browser %}
+<div class="post-browser" data-post-browser data-page-size="10">
+  <div class="post-browser__tools" data-browser-controls hidden>
+    <label class="post-browser__search">
+      <span class="sr-only">{{ browser_text.search }}</span>
+      <span aria-hidden="true">/</span>
+      <input type="search" data-post-search placeholder="{{ browser_text.search }}" autocomplete="off">
+    </label>
+    {% unless include.column %}
+      <label class="post-browser__select">
+        <span class="sr-only">{{ browser_text.column }}</span>
+        <select data-post-column aria-label="{{ browser_text.column }}">
+          <option value="">{{ browser_text.all_columns }}</option>
+          {% for column in site.data.blog_columns %}
+            <option value="{{ column.key | escape }}">{{ column[browser_i18n.title_field] | default: column.title }}</option>
+          {% endfor %}
+        </select>
+      </label>
+    {% endunless %}
+    <details class="post-browser__tags" data-tag-picker>
+      <summary>{{ browser_text.tags }} <span aria-hidden="true">▾</span></summary>
+      <div class="post-browser__tag-panel">
+        <label>
+          <span class="sr-only">{{ browser_text.search_tags }}</span>
+          <input type="search" data-tag-search placeholder="{{ browser_text.search_tags }}" autocomplete="off">
+        </label>
+        <div class="post-browser__tag-options">
+          <button type="button" data-post-tag="" aria-pressed="true">{{ browser_text.all_tags }} <span>{{ browser_posts | size }}</span></button>
+          {% assign browser_tags = site.tags | sort %}
+          {% for tag in browser_tags %}
+            {% assign browser_tag_count = 0 %}
+            {% for post in browser_posts %}
+              {% if post.tags contains tag[0] %}{% assign browser_tag_count = browser_tag_count | plus: 1 %}{% endif %}
+            {% endfor %}
+            {% if browser_tag_count > 0 %}
+              <button type="button" data-post-tag="{{ tag[0] | escape }}" aria-pressed="false">{{ tag[0] }} <span>{{ browser_tag_count }}</span></button>
+            {% endif %}
+          {% endfor %}
+        </div>
+        <p data-tags-empty hidden>{{ browser_text.no_tags }}</p>
+      </div>
+    </details>
+    <label class="post-browser__select">
+      <span class="sr-only">{{ browser_text.year }}</span>
+      <select data-post-year aria-label="{{ browser_text.year }}">
+        <option value="">{{ browser_text.all_years }}</option>
+        {% assign browser_years = "|" %}
+        {% for post in browser_posts %}
+          {% assign browser_year = post.date | date: "%Y" %}
+          {% assign browser_year_key = browser_year | prepend: "|" | append: "|" %}
+          {% unless browser_years contains browser_year_key %}
+            <option value="{{ browser_year }}">{{ browser_year }}</option>
+            {% assign browser_years = browser_years | append: browser_year | append: "|" %}
+          {% endunless %}
+        {% endfor %}
+      </select>
+    </label>
+  </div>
+  <div class="post-browser__status" data-browser-controls hidden>
+    <p data-post-count role="status" aria-live="polite" aria-atomic="true"></p>
+    <button type="button" class="post-browser__clear" data-clear-filters hidden>{{ browser_text.clear }}</button>
+  </div>
+  <div class="post-browser__active-tags" data-active-tags></div>
+  <ul class="post-browser__list">
+    {% for post in browser_posts %}
+      {% capture browser_column_names %}{% for key in post.columns %}{% assign post_column = site.data.blog_columns | where: "key", key | first %} {{ key }} {{ post_column.title }} {{ post_column.title_cn }}{% endfor %}{% endcapture %}
+      <li class="post-browser__row" data-post-row data-year="{{ post.date | date: '%Y' }}" data-tags="{{ post.tags | jsonify | escape }}" data-columns="{{ post.columns | jsonify | escape }}" data-search="{{ post.title | append: ' ' | append: post.excerpt | strip_html | append: browser_column_names | escape }}">
+        <article>
+          <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y-%m-%d" }}</time>
+          <div class="post-browser__entry">
+            <h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
+            <p>{{ post.excerpt | markdownify | strip_html | truncate: 150 }}</p>
+            <div class="post-browser__columns">
+              {% for key in post.columns %}
+                {% assign post_column = site.data.blog_columns | where: "key", key | first %}
+                <a href="{{ '/columns/' | append: key | append: '/' | relative_url }}">{{ post_column[browser_i18n.title_field] | default: post_column.title | default: key }}</a>
+              {% endfor %}
+            </div>
+          </div>
+        </article>
+      </li>
+    {% endfor %}
+  </ul>
+  <p class="post-browser__empty" data-post-empty hidden>{{ browser_text.no_results }}</p>
+  <nav class="post-browser__pagination" data-post-pagination aria-label="{{ browser_text.pagination }}" hidden></nav>
+  <noscript><p>{{ browser_text.no_script }}</p></noscript>
+  <script type="application/json" data-browser-i18n>{{ browser_text | jsonify }}</script>
+</div>
+<script src="{{ '/assets/js/post-browser.js' | relative_url }}" defer></script>

@@ -4,11 +4,10 @@
 
 <script>
 (function() {
-  const storedTheme = localStorage.getItem('theme');
-  const isBlogPage = {% if blog_theme and blog_theme != "" %}true{% else %}false{% endif %};
-  const isBare = isBlogPage && localStorage.getItem('blogTheme') === 'bare';
+  let storedTheme = null;
+  try { storedTheme = localStorage.getItem('theme'); } catch (error) {}
   const prefersDark = !storedTheme && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-  if ((storedTheme === 'dark' || prefersDark) && !isBare) {
+  if (storedTheme === 'dark' || prefersDark) {
     document.documentElement.setAttribute('data-theme', 'dark');
   }
 })();

@@ -4,5 +4,5 @@ title: Systems & Tools
 permalink: /columns/systems-tools/
 blog_column: true
 column_key: systems-tools
-author_profile: false
+author_profile: true
 ---

@@ -2,6 +2,8 @@
   var storageKey = 'blogTheme';
   var labels = {
     tutorial: 'Paper',
+    terminal: 'Terminal',
+    pixel: 'Pixel',
     bare: 'Bare'
   };
 
@@ -26,31 +28,9 @@
   function setTheme(theme) {
     var defaultTheme = 'tutorial';
     var selectedTheme = labels[theme] ? theme : defaultTheme;
-    var colorTheme = getStoredValue('theme');
-    var themeToggle = document.getElementById('theme-toggle');
 
     document.body.setAttribute('data-blog-theme', selectedTheme);
     setStoredValue(storageKey, selectedTheme);
-
-    if (selectedTheme === 'bare') {
-      document.documentElement.removeAttribute('data-theme');
-      document.documentElement.classList.remove('dark-mode');
-      if (themeToggle) {
-        themeToggle.hidden = true;
-      }
-    } else {
-      // Same rule as the early script in head.html: a stored choice wins,
-      // otherwise follow the system setting.
-      var prefersDark = !colorTheme && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-      if (colorTheme === 'dark' || prefersDark) {
-        document.documentElement.setAttribute('data-theme', 'dark');
-      } else {
-        document.documentElement.removeAttribute('data-theme');
-      }
-      if (themeToggle) {
-        themeToggle.hidden = false;
-      }
-    }
 
     Array.prototype.forEach.call(document.querySelectorAll('[data-blog-theme-choice]'), function(choice) {
       choice.setAttribute('aria-pressed', choice.value === selectedTheme ? 'true' : 'false');
