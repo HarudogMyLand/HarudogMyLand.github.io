@@ -1,4 +1,8 @@
 {% include base_path %}
+{% capture navigation_language %}{% include document-language.html document=page %}{% endcapture %}
+{% assign navigation_code = navigation_language | upcase %}
+{% if navigation_language == 'zh-CN' %}{% assign navigation_code = 'CN' %}{% endif %}
+{% capture navigation_home %}{% include translated-page-url.html url='/' language=navigation_language %}{% endcapture %}
 
 <div class="masthead">
   <div class="masthead__inner-wrap">
@@ -6,14 +10,15 @@
       <nav id="site-nav" class="greedy-nav">
         <button type="button" aria-label="Toggle menu" aria-expanded="false"><div class="navicon"></div></button>
         <ul class="visible-links">
-          <li class="masthead__menu-item masthead__menu-item--lg persist"><a href="{{ base_path }}/">{{ site.title }}</a></li>
+          <li class="masthead__menu-item masthead__menu-item--lg persist"><a href="{{ navigation_home | relative_url }}">{{ site.title }}</a></li>
           {% for link in site.data.navigation.main %}
             {% if link.url contains 'http' %}
-              {% assign domain = '' %}
+              {% assign navigation_url = link.url %}
             {% else %}
-              {% assign domain = base_path %}
+              {% capture navigation_url %}{% include translated-page-url.html url=link.url language=navigation_language %}{% endcapture %}
+              {% assign navigation_url = navigation_url | relative_url %}
             {% endif %}
-            <li class="masthead__menu-item"><a data-language-link data-nav-title="{{ link.title | escape }}" data-nav-translations="{{ link.translations | jsonify | escape }}" href="{{ domain }}{{ link.url }}"><span data-nav-label>{{ link.title }}</span></a></li>
+            <li class="masthead__menu-item"><a data-language-link data-nav-title="{{ link.title | escape }}" data-nav-translations="{{ link.translations | jsonify | escape }}" href="{{ navigation_url }}"><span data-nav-label>{{ link.translations[navigation_code] | default: link.title }}</span></a></li>
           {% endfor %}
           <li id="theme-toggle" class="masthead__menu-item persist tail">
             <a href="#" role="button" class="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode"><i id="theme-icon" class="fa-solid fa-sun" aria-hidden="true"></i></a>

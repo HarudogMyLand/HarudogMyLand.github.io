@@ -1,0 +1,31 @@
+{%- comment -%}Resolve an existing page translation at build time; preserve unknown/external URLs.{%- endcomment -%}
+{%- assign translated_page_url = include.url -%}
+{%- assign translation_source = site.pages | where: 'url', include.url | first -%}
+{%- if translation_source -%}
+  {%- assign translation_key = translation_source.path | split: '.' | first -%}
+  {%- assign translation_suffix = translation_key | split: '-' | last -%}
+  {%- assign translation_upper = translation_suffix | upcase -%}
+  {%- assign translation_lower = translation_suffix | downcase -%}
+  {%- if translation_suffix == translation_upper and translation_suffix != translation_lower -%}
+    {%- assign translation_key_size = translation_key.size | minus: translation_suffix.size | minus: 1 -%}
+    {%- assign translation_key = translation_key | slice: 0, translation_key_size -%}
+  {%- endif -%}
+  {%- for translation_candidate in site.pages -%}
+    {%- capture translation_language -%}{%- include document-language.html document=translation_candidate -%}{%- endcapture -%}
+    {%- if translation_language == include.language -%}
+      {%- assign translation_candidate_key = translation_candidate.path | split: '.' | first -%}
+      {%- assign translation_candidate_suffix = translation_candidate_key | split: '-' | last -%}
+      {%- assign translation_candidate_upper = translation_candidate_suffix | upcase -%}
+      {%- assign translation_candidate_lower = translation_candidate_suffix | downcase -%}
+      {%- if translation_candidate_suffix == translation_candidate_upper and translation_candidate_suffix != translation_candidate_lower -%}
+        {%- assign translation_key_size = translation_candidate_key.size | minus: translation_candidate_suffix.size | minus: 1 -%}
+        {%- assign translation_candidate_key = translation_candidate_key | slice: 0, translation_key_size -%}
+      {%- endif -%}
+      {%- if translation_candidate_key == translation_key -%}
+        {%- assign translated_page_url = translation_candidate.url -%}
+        {%- break -%}
+      {%- endif -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endif -%}
+{{- translated_page_url -}}

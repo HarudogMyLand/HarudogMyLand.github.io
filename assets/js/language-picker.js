@@ -26,14 +26,6 @@
     return { ZH: 'CN', JA: 'JP', KO: 'KR' }[primary] || primary;
   }
 
-  function readPreference() {
-    try {
-      return window.localStorage.getItem('siteLanguage');
-    } catch (error) {
-      return null;
-    }
-  }
-
   function writePreference(language) {
     try {
       window.localStorage.setItem('siteLanguage', language);
@@ -197,7 +189,9 @@
 
     document.querySelectorAll('[data-language-link]').forEach(function(link) {
       var href = link.getAttribute('href') || '';
-      if (/^[a-z][a-z0-9+.-]*:\/\//i.test(href)) return;
+      try {
+        if (new URL(href, window.location.href).origin !== window.location.origin) return;
+      } catch (error) { return; }
       var target = normalizePath(href);
       var translatedDocument = documents.find(function(documentEntry) {
         return documentEntry.urlKey === target.key && documentEntry.language === currentLanguage;
@@ -209,10 +203,7 @@
 
     document.documentElement.lang = languageHtml[currentLanguage] || currentLanguage.toLowerCase();
 
-    var preferredLanguage = readPreference();
-    var preferredDocument = languageByCode[preferredLanguage];
-    if (preferredDocument && preferredDocument.url && preferredLanguage !== currentLanguage && preferredDocument.url !== window.location.pathname) {
-      window.location.replace(preferredDocument.url);
-    }
+    // The requested URL determines the language. A saved preference must not
+    // redirect an already rendered page or override an explicitly opened URL.
   }
 })();
