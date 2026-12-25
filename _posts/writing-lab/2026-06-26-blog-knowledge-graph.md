@@ -10,7 +10,11 @@ tags:
   - Visualization
 columns:
   - writing-lab
-
+reading_id: blog-knowledge-graph
+topics: [writing]
+series: writing-lab
+series_order: 3
+takeaways: ["设计目标", "数据来源", "聚类策略"]
 ---
 
 > 特别声明，本文含 AIGC 内容。

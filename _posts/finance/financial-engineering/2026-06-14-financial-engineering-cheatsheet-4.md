@@ -11,6 +11,11 @@ tags:
 columns:
   - financial-engineering
 mathjax: true
+reading_id: financial-engineering-cheatsheet-4
+topics: [finance]
+series: financial-engineering-review
+series_order: 4
+takeaways: ["Cheat Sheet"]
 ---
 
 ## Cheat Sheet

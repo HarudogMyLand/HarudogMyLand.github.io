@@ -9,6 +9,11 @@ tags:
   - Frontend
 columns:
   - writing-lab
+reading_id: blog-columns
+topics: [writing]
+series: writing-lab
+series_order: 2
+takeaways: ["改了啥", "技术栈", "How To Add A Column"]
 ---
 
 > 特别声明，本文含 AIGC 内容。

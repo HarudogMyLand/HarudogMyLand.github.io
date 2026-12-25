@@ -1,0 +1,15 @@
+---
+layout: archive
+---
+{% include reading-context.html %}
+<div class="blog-theme-toolbar">{% include blog-theme-picker.html id="reading-index-theme" %}</div>
+<div class="reading-room">
+  {% include reading-links.html %}
+  <header class="reading-header"><p class="reading-kicker">{{ r_text.eyebrow }}</p><h1>{{ page.title }}</h1><p>{% if page.reading_kind == 'posts' %}{{ r_text.all_hint }}{% else %}{{ r_text.series_hint }}{% endif %}</p></header>
+  {% if page.reading_kind == 'posts' %}
+    {% include post-browser.html posts=r_posts %}
+  {% else %}
+    <div class="reading-series-grid">{% for path in site.data.reading.series %}{% include reading-series-card.html series=path %}{% endfor %}</div>
+    {% if r_posts.size == 0 %}<p class="reading-empty">{{ r_text.empty }}</p>{% endif %}
+  {% endif %}
+</div>

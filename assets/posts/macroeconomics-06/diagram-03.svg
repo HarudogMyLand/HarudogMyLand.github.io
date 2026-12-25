@@ -1,0 +1,57 @@
+<svg width="800" height="520" viewBox="0 0 800 520" xmlns="http://www.w3.org/2000/svg">
+  <!-- 背景 -->
+  <rect width="800" height="520" fill="white"/>
+  <!-- 坐标轴（原点在左下） -->
+  <line x1="120" y1="420" x2="120" y2="80" stroke="#000" stroke-width="2"/>
+  <line x1="120" y1="420" x2="720" y2="420" stroke="#000" stroke-width="2"/>
+  <!-- 坐标轴箭头 -->
+  <polygon points="120,60 114,74 126,74" fill="#000"/>
+  <polygon points="740,420 726,414 726,426" fill="#000"/>
+  <!-- 坐标轴文字 -->
+  <text x="35" y="260" transform="rotate(-90 35,260)" font-size="16">
+    实际工资 W/P
+  </text>
+  <text x="680" y="460" font-size="16">
+    失业率 u
+  </text>
+  <!-- PS 水平线 -->
+  <line x1="120" y1="240" x2="720" y2="240" stroke="#000" stroke-width="2"/>
+  <text x="730" y="245" font-size="14">PS</text>
+  <!-- PS' 水平线 -->
+  <line x1="120" y1="300" x2="720" y2="300" stroke="#000" stroke-width="2"/>
+  <text x="730" y="305" font-size="14">PS′</text>
+  <!-- WS 曲线（穿过 A 与 A'） -->
+  <path d="
+    M 240 100
+    C 270 170, 290 215, 300 240
+    C 340 285, 390 295, 420 300
+    C 520 330, 620 360, 700 390
+  "
+        fill="none" stroke="#000" stroke-width="2.5"/>
+  <text x="710" y="395" font-size="14">WS</text>
+  <!-- A 点 -->
+  <circle cx="300" cy="240" r="4" fill="#000"/>
+  <text x="285" y="225" font-size="14">A</text>
+  <!-- A' 点 -->
+  <circle cx="420" cy="300" r="4" fill="#000"/>
+  <text x="405" y="285" font-size="14">A′</text>
+  <!-- 垂直虚线 -->
+  <line x1="300" y1="240" x2="300" y2="420"
+        stroke="#000" stroke-dasharray="6,6"/>
+  <line x1="420" y1="300" x2="420" y2="420"
+        stroke="#000" stroke-dasharray="6,6"/>
+  <!-- u_n 与 u_n' -->
+  <text x="285" y="445" font-size="14">uₙ</text>
+  <text x="405" y="445" font-size="14">uₙ′</text>
+  <!-- 左侧工资标注（向左微调，避免与坐标轴重合） -->
+  <text x="60" y="245" font-size="14">1/(1+m)</text>
+  <text x="60" y="305" font-size="14">1/(1+m′)</text>
+  <!-- 向下箭头（价格加成上升） -->
+  <line x1="500" y1="255" x2="500" y2="285" stroke="#000" stroke-width="2"/>
+  <polygon points="500,295 494,283 506,283" fill="#000"/>
+  <!-- 标题 -->
+  <text x="400" y="40" text-anchor="middle"
+        font-size="18" font-weight="bold">
+    价格加成和自然失业率
+  </text>
+</svg>

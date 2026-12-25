@@ -1,0 +1,26 @@
+{% include reading-context.html %}
+<div class="blog-theme-toolbar">{% include blog-theme-picker.html id="blog-home-theme-choice" %}</div>
+<div class="reading-room reading-home">
+  <header class="reading-header reading-header--home">
+    <p class="reading-kicker">{{ r_text.eyebrow }}</p>
+    <h1>{{ r_text.title }}</h1><p>{{ r_text.intro }}</p>
+    {% include reading-links.html %}
+  </header>
+  {% if r_posts.size > 0 %}
+  <section class="reading-section" aria-labelledby="reading-start"><div class="reading-section-head"><h2 id="reading-start">{{ r_text.start }}</h2><span>01 /</span></div>
+    <div class="reading-featured-grid">{% for featured_id in site.data.reading.featured limit:3 %}{% assign featured_post = r_posts | where: 'reading_id', featured_id | first %}{% if featured_post %}{% include reading-post-card.html post=featured_post number=forloop.index %}{% endif %}{% endfor %}</div>
+  </section>
+  <section class="reading-section" aria-labelledby="reading-topics"><div class="reading-section-head"><h2 id="reading-topics">{{ r_text.topics }}</h2><span>02 /</span></div>
+    <div class="reading-topic-grid">{% for topic in site.data.reading.topics %}{% assign topic_items = r_posts | where_exp: 'post', 'post.topics contains topic.key' %}{% if topic_items.size > 0 %}
+      <a class="reading-topic" href="{{ '/topics/' | append: topic.key | append: r_suffix | append: '/' | relative_url }}"><strong>{{ topic.title[r_lang] | default: topic.title.en }}</strong><span>{{ topic_items.size }} {{ r_text.articles }} <span aria-hidden="true">↗</span></span><p>{{ topic.description[r_lang] | default: topic.description.en }}</p></a>
+    {% endif %}{% endfor %}</div>
+  </section>
+  <section class="reading-section" aria-labelledby="reading-paths"><div class="reading-section-head"><h2 id="reading-paths">{{ r_text.selected }}</h2><a href="{{ '/series' | append: r_suffix | append: '/' | relative_url }}">{{ r_text.all_series }} →</a></div>
+    <div class="reading-series-grid">{% for series_key in site.data.reading.home_series %}{% assign chosen_series = site.data.reading.series | where: 'key', series_key | first %}{% include reading-series-card.html series=chosen_series %}{% endfor %}</div>
+  </section>
+  <section class="reading-section" aria-labelledby="reading-recent"><div class="reading-section-head"><h2 id="reading-recent">{{ r_text.recent }}</h2><span>{{ r_text.recent_hint }}</span></div>
+    <div class="reading-recent">{% assign seen_series = '' | split: '' %}{% assign recent_count = 0 %}{% for post in r_posts %}{% assign recent_key = post.series | default: post.reading_id %}{% unless seen_series contains recent_key %}{% assign seen_series = seen_series | push: recent_key %}{% include reading-post-card.html post=post compact=true %}{% assign recent_count = recent_count | plus: 1 %}{% if recent_count == 5 %}{% break %}{% endif %}{% endunless %}{% endfor %}</div>
+    <a class="reading-more" href="{{ '/all-posts' | append: r_suffix | append: '/' | relative_url }}">{{ r_text.all }} →</a>
+  </section>
+  {% else %}<p class="reading-empty">{{ r_text.empty }}</p>{% endif %}
+</div>

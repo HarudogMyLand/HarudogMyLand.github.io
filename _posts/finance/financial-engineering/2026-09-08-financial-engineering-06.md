@@ -10,6 +10,11 @@ tags:
 columns:
   - financial-engineering
 mathjax: true
+reading_id: financial-engineering-06
+topics: [finance]
+series: financial-engineering
+series_order: 6
+takeaways: ["1. 互换的定义", "2. 互换的主要类型", "3. 利率互换"]
 ---
 
 ## 学习目标

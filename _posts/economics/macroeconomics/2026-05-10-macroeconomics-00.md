@@ -8,6 +8,10 @@ tags:
   - Macroeconomics
 columns:
   - macroeconomics
+reading_id: macroeconomics-00
+topics: [economics]
+series: macroeconomics
+series_order: 0
 ---
 
 宏观经济学的研究，始于那些关乎国计民生的核心议题：

@@ -1,0 +1,16 @@
+---
+layout: archive
+---
+{% include reading-context.html %}
+{% assign topic = site.data.reading.topics | where: 'key', page.topic_key | first %}
+{% assign topic_posts = r_posts | where_exp: 'post', 'post.topics contains page.topic_key' %}
+<div class="blog-theme-toolbar">{% include blog-theme-picker.html id="reading-topic-theme" %}</div>
+<div class="reading-room">
+  {% include reading-links.html %}
+  <header class="reading-header"><p class="reading-kicker">{{ r_text.topics }} / {{ topic_posts.size }} {{ r_text.articles }}</p><h1>{{ topic.title[r_lang] | default: topic.title.en }}</h1><p>{{ topic.description[r_lang] | default: topic.description.en }}</p><p>{{ r_text.topic_hint }}</p></header>
+  {% if topic_posts.size > 0 %}
+  <section class="reading-section"><h2>{{ r_text.series }}</h2><div class="reading-series-grid">{% assign topic_series = site.data.reading.series | where: 'topic', page.topic_key %}{% for path in topic_series %}{% include reading-series-card.html series=path %}{% endfor %}</div></section>
+  {% assign independent_posts = topic_posts | where_exp: 'post', 'post.series == nil' %}
+  {% if independent_posts.size > 0 %}<section class="reading-section"><h2>{{ r_text.standalone }}</h2>{% include post-browser.html posts=independent_posts column=page.topic_key %}</section>{% endif %}
+  {% else %}<p class="reading-empty">{{ r_text.empty }}</p>{% endif %}
+</div>

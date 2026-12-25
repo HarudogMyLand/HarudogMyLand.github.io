@@ -8,6 +8,11 @@ tags:
   - BUAA
 columns:
   - computer-organization
+reading_id: co-course-overview
+topics: [computer-science]
+series: computer-organization
+series_order: 1
+takeaways: ["前言", "大纲", "关于自动化测试"]
 ---
 
 ## 前言

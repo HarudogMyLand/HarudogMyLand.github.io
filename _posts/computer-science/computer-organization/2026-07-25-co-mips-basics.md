@@ -9,6 +9,11 @@ tags:
   - MIPS
 columns:
   - computer-organization
+reading_id: co-mips-basics
+topics: [computer-science]
+series: computer-organization
+series_order: 3
+takeaways: ["汇编语言的层次定位", "2.1 MARS 模拟器", "2.2 寄存器堆与数据表示"]
 ---
 
 > 面向计算机系统

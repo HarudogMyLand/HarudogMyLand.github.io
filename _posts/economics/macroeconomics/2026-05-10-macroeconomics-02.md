@@ -9,6 +9,11 @@ tags:
 columns:
   - macroeconomics
 mathjax: true
+reading_id: macroeconomics-02
+topics: [economics]
+series: macroeconomics
+series_order: 2
+takeaways: ["基本概念"]
 ---
 
 ## 基本概念

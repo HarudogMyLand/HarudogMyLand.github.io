@@ -9,6 +9,11 @@ tags:
 columns:
   - microeconomics
 mathjax: true
+reading_id: microeconomics-05
+topics: [economics]
+series: microeconomics
+series_order: 5
+takeaways: ["收入效应与替代效应", "不同类型的商品"]
 ---
 
 在上一节中，我们分别考察了收入变动和价格变动对消费者需求的影响。但在现实生活中，这两种效应往往是交织在一起的。当一种商品的价格下降时，它给我们带来了双重影响：一方面，它让这种商品相对于其他商品变得更便宜了，我们会倾向于用这种商品去替代其他商品；另一方面，它让我们手中的钱更“值钱”了，实际购买力的提高让我们有能力购买更多商品。

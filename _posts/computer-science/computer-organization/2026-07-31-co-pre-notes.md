@@ -9,6 +9,11 @@ tags:
   - Logisim
 columns:
   - computer-organization
+reading_id: co-pre-notes
+topics: [computer-science]
+series: computer-organization
+series_order: 2
+takeaways: ["Logisim参考资料", "Verilog参考资料", "Mips参考资料"]
 ---
 
 ## Logisim参考资料

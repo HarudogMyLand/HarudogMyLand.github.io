@@ -47,6 +47,8 @@ layout: default
         </header>
       {% endunless %}
 
+      {% if page.collection == 'posts' %}{% include reading-article-nav.html %}{% endif %}
+
       <section class="page__content" itemprop="text">
         {{ content }}
 
@@ -65,47 +67,6 @@ layout: default
         {% if page.link %}<div><a href="{{ page.link }}" class="btn">{{ site.data.ui-text[site.locale].ext_link_label | default: "Direct Link" }}</a></div>{% endif %}
       </section>
 
-      {% if page.collection == 'posts' and page.columns %}
-        {% capture column_lang %}{% include document-language.html document=page %}{% endcapture %}
-        {% include language-posts.html posts=site.posts %}
-        {% assign affiliation_posts = language_posts %}
-        {% assign column_i18n = site.data.blog_i18n[column_lang] | default: site.data.blog_i18n.en %}
-        <nav class="bare-post-columns" aria-label="Post columns">
-          <span>Columns:</span>
-          {% for column_key in page.columns %}
-            {% assign column = site.data.blog_columns | where: "key", column_key | first %}
-            {% assign column_url = '/columns/' | append: column_key | append: '/' %}
-            {% if column_lang == 'zh-CN' %}{% assign column_url = '/columns/' | append: column_key | append: '-CN/' %}{% endif %}
-            <a href="{{ column_url | relative_url }}">{% if column %}{{ column.title }}{% else %}{{ column_key }}{% endif %}</a>{% unless forloop.last %}, {% endunless %}
-          {% endfor %}
-        </nav>
-        <section class="blog-column-affiliation" aria-labelledby="blog-column-affiliation-title">
-          <h2 id="blog-column-affiliation-title">Columns</h2>
-          {% for column_key in page.columns %}
-            {% assign column = site.data.blog_columns | where: "key", column_key | first %}
-            {% assign column_posts = affiliation_posts | where_exp: "post", "post.columns contains column_key" %}
-            <div class="blog-column-affiliation__group">
-              <p class="blog-column-affiliation__label">
-                {{ column_i18n.post.column_prefix }}
-                <strong>{% if column %}{{ column[column_i18n.title_field] | default: column.title }}{% else %}{{ column_key }}{% endif %}</strong>
-                {{ column_i18n.post.column_suffix }}
-              </p>
-              {% if column and column.description %}
-                <p class="blog-column-affiliation__description">{{ column[column_i18n.description_field] | default: column.description }}</p>
-              {% endif %}
-              <div class="blog-column-affiliation__posts" aria-label="{% if column %}{{ column.title }}{% else %}{{ column_key }}{% endif %} posts">
-                {% for column_post in column_posts %}
-                  <a class="blog-column-affiliation__post{% if column_post.url == page.url %} is-current{% endif %}" href="{{ column_post.url | relative_url }}">
-                    <span>{{ column_post.title }}</span>
-                    <time datetime="{{ column_post.date | date_to_xmlschema }}">{{ column_post.date | date: "%Y-%m-%d" }}</time>
-                  </a>
-                {% endfor %}
-              </div>
-            </div>
-          {% endfor %}
-        </section>
-      {% endif %}
-
       <footer class="page__meta">
         {% if site.data.ui-text[site.locale].meta_label %}
           <h4 class="page__meta-title">{{ site.data.ui-text[site.locale].meta_label }}</h4>
@@ -115,7 +76,7 @@ layout: default
 
       {% if page.share %}{% include social-share.html %}{% endif %}
 
-      {% include post_pagination.html %}
+      {% if page.collection == 'posts' %}{% include reading-article-footer.html %}{% else %}{% include post_pagination.html %}{% endif %}
     </div>
 
     {% if site.comments.provider and page.comments %}
@@ -182,7 +143,7 @@ layout: default
   {% endif %}
 
   {% comment %}<!-- only show related on a post page when not disabled -->{% endcomment %}
-  {% if page.id and page.related and site.related_posts.size > 0 %}
+  {% if page.collection != 'posts' and page.id and page.related and site.related_posts.size > 0 %}
     <div class="page__related">
       {% if site.data.ui-text[site.locale].related_label %}
         <h4 class="page__related-title">{{ site.data.ui-text[site.locale].related_label | default: "You May Also Enjoy" }}</h4>

@@ -9,6 +9,11 @@ tags:
 columns:
   - macroeconomics
 mathjax: true
+reading_id: macroeconomics-03
+topics: [economics]
+series: macroeconomics
+series_order: 3
+takeaways: ["短期分析"]
 ---
 
 什么决定了均衡的产出水平？我们将会分短，中，长期分析。
@@ -112,56 +117,11 @@ $$
 
 当 $$c_{1}$$ 接近于1，消费者将大部分用于消费时，产出增加，收入 $$Y$$ 也增加。
 
-<svg width="600" height="550" viewBox="0 0 600 550" xmlns="http://www.w3.org/2000/svg">
-  <!-- 定义箭头标记 -->
-  <defs>
-    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
-      <path d="M0,0 L0,6 L9,3 z" fill="#000" />
-    </marker>
-  </defs>
-  <!-- 背景 -->
-  <rect width="100%" height="100%" fill="white" />
-  <!-- 坐标轴 -->
-  <!-- Y轴 -->
-  <line x1="50" y1="450" x2="50" y2="50" stroke="black" stroke-width="2" marker-end="url(#arrow)" />
-  <!-- X轴 -->
-  <line x1="50" y1="450" x2="550" y2="450" stroke="black" stroke-width="2" marker-end="url(#arrow)" />
-  <!-- 轴标签 -->
-  <text x="560" y="455" font-family="Arial, sans-serif" font-size="14" font-weight="bold">Income, Y</text>
-  <text x="30" y="40" font-family="Arial, sans-serif" font-size="14" font-weight="bold" transform="rotate(-90, 40, 250)" text-anchor="middle">Demand Z, Production Y</text>
-  <!-- 45度线 (生产线 Y=Z) -->
-  <!-- 起点(50,450) 终点(450,50) -->
-  <line x1="50" y1="450" x2="450" y2="50" stroke="#666666" stroke-width="2" />
-  <text x="320" y="130" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#333">Production</text>
-  <text x="400" y="100" font-family="Arial, sans-serif" font-size="12" fill="#666">Slope = 1</text>
-  <!-- 需求曲线 ZZ -->
-  <!-- 截距设在(50, 320), 均衡点设在(300, 200) -->
-  <!-- 延长线至 (500, 104) -->
-  <line x1="50" y1="320" x2="500" y2="104" stroke="#C71585" stroke-width="3" />
-  <text x="460" y="150" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#C71585">ZZ</text>
-  <text x="460" y="175" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#C71585">Demand</text>
-  <text x="400" y="210" font-family="Arial, sans-serif" font-size="12" fill="#333">Slope = c<tspan dy="3" font-size="10">1</tspan></text>
-  <!-- 均衡点 A -->
-  <circle cx="300" cy="200" r="4" fill="black" />
-  <text x="290" y="190" font-family="Arial, sans-serif" font-size="14" font-weight="bold">A</text>
-  <!-- 虚线投影 -->
-  <line x1="300" y1="200" x2="300" y2="450" stroke="#666" stroke-width="1.5" stroke-dasharray="5,5" />
-  <line x1="300" y1="200" x2="50" y2="200" stroke="#666" stroke-width="1.5" stroke-dasharray="5,5" />
-  <!-- 投影标签 -->
-  <text x="300" y="470" font-family="Arial, sans-serif" font-size="14" text-anchor="middle">Y</text>
-  <text x="35" y="205" font-family="Arial, sans-serif" font-size="14" text-anchor="end">Y</text>
-  <!-- 均衡点说明文字 -->
-  <text x="310" y="220" font-family="Arial, sans-serif" font-size="13">Equilibrium Point:</text>
-  <text x="310" y="238" font-family="Arial, sans-serif" font-size="13">Y = Z</text>
-  <!-- 自发支出标记 (Autonomous Spending) -->
-  <!-- 大括号 -->
-  <path d="M45,320 Q35,320 35,330 L35,375 Q35,385 25,385 Q35,385 35,395 L35,440 Q35,450 45,450" fill="none" stroke="#333" stroke-width="1.5"/>
-  <text x="60" y="380" font-family="Arial, sans-serif" font-size="12" fill="#333">Autonomous</text>
-  <text x="60" y="395" font-family="Arial, sans-serif" font-size="12" fill="#333">Spending</text>
-  <!-- 45度角标记 -->
-  <path d="M80,450 A30,30 0 0,0 72,428" fill="none" stroke="#666" stroke-width="1"/>
-  <text x="85" y="440" font-family="Arial, sans-serif" font-size="11" font-weight="bold">45°</text>
-</svg>
+
+
+{% include figure.html src="/assets/posts/macroeconomics-03/diagram-01.svg" alt="商品市场的均衡" caption="商品市场的均衡" %}
+
+
 
 ### 储蓄悖论
 
@@ -229,56 +189,10 @@ $$
 
 在开放经济体中，**一国的过度储蓄，可能会通过资本流动，在别国引发需求过旺或资产泡沫，而不是直接导致本国收入下降**。2000年代初，中国和石油出口国的高储蓄率导致全球长期利率走低。这并没有导致全球衰退，反而催生了美国房地产泡沫。
 
-<svg width="600" height="500" viewBox="0 0 600 500" xmlns="http://www.w3.org/2000/svg">
-  <!-- 定义：箭头 -->
-  <defs>
-    <!-- 蓝色轴箭头 -->
-    <marker id="arrowBlue" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
-      <path d="M0,0 L0,6 L9,3 z" fill="#4472C4" />
-    </marker>
-    <!-- 绿色指示箭头 -->
-    <marker id="arrowGreen" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
-      <path d="M0,0 L0,6 L9,3 z" fill="#548235" />
-    </marker>
-  </defs>
-  <!-- 背景 -->
-  <rect width="100%" height="100%" fill="white" />
-<text x="300" y="30" font-family="Arial, sans-serif" font-size="20" font-weight="bold" fill="#000" text-anchor="middle">
-    需求下降的影响
-  </text>
-  <!-- 1. 坐标轴 (蓝色) -->
-  <!-- Y轴 -->
-  <line x1="50" y1="450" x2="50" y2="30" stroke="#4472C4" stroke-width="2" marker-end="url(#arrowBlue)" />
-  <!-- X轴 -->
-  <line x1="50" y1="450" x2="570" y2="450" stroke="#4472C4" stroke-width="2" marker-end="url(#arrowBlue)" />
-  <!-- 轴标签 -->
-  <text x="10" y="40" font-family="Arial, sans-serif" font-size="16" fill="#000">Y,Z</text>
-  <text x="560" y="480" font-family="Arial, sans-serif" font-size="16" fill="#000">Y</text>
-  <!-- 2. 45度线 (灰蓝色) -->
-  <!-- 起点(50,450) 终点(450,50) -->
-  <line x1="50" y1="450" x2="450" y2="50" stroke="#8EA9DB" stroke-width="1.5" />
-  <!-- 3. 需求曲线 Z (红色) -->
-  <!-- Z0 (初始高位) -->
-  <!-- 假设交点在 (380, 120)，斜率0.5。起点计算: y - 120 = 0.5(x - 380) => 当x=50, y=285 -->
-  <line x1="50" y1="285" x2="480" y2="70" stroke="#C00000" stroke-width="2.5" />
-  <text x="490" y="80" font-family="Arial, sans-serif" font-size="16" fill="#000">Z₀</text>
-  <!-- Z1 (下降后低位) -->
-  <!-- 向下平移约 70px。起点 (50, 355) -->
-  <line x1="50" y1="355" x2="480" y2="140" stroke="#C00000" stroke-width="2.5" />
-  <text x="490" y="150" font-family="Arial, sans-serif" font-size="16" fill="#000">Z₁</text>
-  <!-- 4. 垂直辅助线 (Y0 和 Y1) -->
-  <!-- 均衡点0: (380, 120) -->
-  <line x1="380" y1="120" x2="380" y2="450" stroke="#4472C4" stroke-width="1" />
-  <!-- 均衡点1: Z1与45度线交点。450-y = x-50 => x+y=500. Z1方程: y = -0.5x + 380. 解得 x=240, y=260 -->
-  <line x1="240" y1="260" x2="240" y2="450" stroke="#4472C4" stroke-width="1" />
-  <!-- 5. 绿色指示箭头 -->
-  <!-- 向下箭头 (Z0 -> Z1) -->
-  <line x1="400" y1="130" x2="400" y2="175" stroke="#548235" stroke-width="2" marker-end="url(#arrowGreen)" />
-  <!-- 向左箭头 (Y0 -> Y1) -->
-  <line x1="370" y1="470" x2="250" y2="470" stroke="#548235" stroke-width="2" marker-end="url(#arrowGreen)" />
-  <!-- 6. 底部标签 -->
-  <text x="375" y="480" font-family="Arial, sans-serif" font-size="16" fill="#000">Y₀</text>
-  <text x="235" y="480" font-family="Arial, sans-serif" font-size="16" fill="#000">Y₁</text>
-</svg>
+
+
+{% include figure.html src="/assets/posts/macroeconomics-03/diagram-02.svg" alt="需求下降与均衡产出的变化" caption="需求下降与均衡产出的变化" %}
+
+
 
 [^1]: 注意这并不包含政府转移支付，例如医疗和社会保险金

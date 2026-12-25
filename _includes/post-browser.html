@@ -6,6 +6,7 @@
 {% capture browser_lang %}{% include document-language.html document=page %}{% endcapture %}
 {% assign browser_i18n = site.data.blog_i18n[browser_lang] | default: site.data.blog_i18n.en %}
 {% assign browser_text = browser_i18n.browser %}
+{% assign browser_reading_text = site.data.reading_i18n[browser_lang] | default: site.data.reading_i18n.en %}
 <div class="post-browser" data-post-browser data-page-size="10">
   <div class="post-browser__tools" data-browser-controls hidden>
     <label class="post-browser__search">
@@ -15,13 +16,13 @@
     </label>
     {% unless include.column %}
       <label class="post-browser__select">
-        <span class="sr-only">{{ browser_text.column }}</span>
-        <select data-post-column aria-label="{{ browser_text.column }}">
-          <option value="">{{ browser_text.all_columns }}</option>
-          {% for column in site.data.blog_columns %}
-            {% assign browser_column_posts = browser_posts | where_exp: "post", "post.columns contains column.key" %}
+        <span class="sr-only">{{ browser_reading_text.topics }}</span>
+        <select data-post-column aria-label="{{ browser_reading_text.topics }}">
+          <option value="">{{ browser_reading_text.topics }}</option>
+          {% for column in site.data.reading.topics %}
+            {% assign browser_column_posts = browser_posts | where_exp: "post", "post.topics contains column.key" %}
             {% if browser_column_posts.size > 0 %}
-            <option value="{{ column.key | escape }}">{{ column[browser_i18n.title_field] | default: column.title }}</option>
+            <option value="{{ column.key | escape }}">{{ column.title[browser_lang] | default: column.title.en }}</option>
             {% endif %}
           {% endfor %}
         </select>
@@ -74,20 +75,22 @@
   <ul class="post-browser__list">
     {% for post in browser_posts %}
       {% capture browser_column_names %}{% for key in post.columns %}{% assign post_column = site.data.blog_columns | where: "key", key | first %} {{ key }} {{ post_column.title }} {{ post_column.title_cn }}{% endfor %}{% endcapture %}
-      <li class="post-browser__row" data-post-row data-year="{{ post.date | date: '%Y' }}" data-tags="{{ post.tags | jsonify | escape }}" data-columns="{{ post.columns | jsonify | escape }}" data-search="{{ post.title | append: ' ' | append: post.excerpt | strip_html | append: browser_column_names | escape }}">
+      <li class="post-browser__row" data-post-row data-year="{{ post.date | date: '%Y' }}" data-tags="{{ post.tags | jsonify | escape }}" data-columns="{{ post.topics | concat: post.columns | jsonify | escape }}" data-search="{{ post.title | append: ' ' | append: post.excerpt | strip_html | append: browser_column_names | escape }}">
         <article>
           <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y-%m-%d" }}</time>
           <div class="post-browser__entry">
             <h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
             <p>{{ post.excerpt | markdownify | strip_html | truncate: 150 }}</p>
             <div class="post-browser__columns">
-              {% for key in post.columns %}
-                {% assign post_column = site.data.blog_columns | where: "key", key | first %}
-                {% assign browser_column_url = '/columns/' | append: key | append: '/' %}
-                {% if browser_lang == 'zh-CN' %}{% assign browser_column_url = '/columns/' | append: key | append: '-CN/' %}{% endif %}
-                <a href="{{ browser_column_url | relative_url }}">{{ post_column[browser_i18n.title_field] | default: post_column.title | default: key }}</a>
-              {% endfor %}
+              {% assign browser_suffix = '' %}{% if browser_lang == 'zh-CN' %}{% assign browser_suffix = '-CN' %}{% endif %}
+              {% if post.series %}
+                {% assign browser_series = site.data.reading.series | where: 'key', post.series | first %}
+                <a href="{{ '/series/' | append: post.series | append: browser_suffix | append: '/' | relative_url }}">{{ browser_series.title[browser_lang] | default: browser_series.title.en }}</a>
+              {% else %}
+                {% for topic_key in post.topics %}{% assign browser_topic = site.data.reading.topics | where: 'key', topic_key | first %}<a href="{{ '/topics/' | append: topic_key | append: browser_suffix | append: '/' | relative_url }}">{{ browser_topic.title[browser_lang] | default: browser_topic.title.en }}</a>{% endfor %}
+              {% endif %}
             </div>
+            {% include reading-preview.html post=post %}
           </div>
         </article>
       </li>

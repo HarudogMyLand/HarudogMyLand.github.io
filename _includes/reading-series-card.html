@@ -1,0 +1,11 @@
+{% assign card_series = include.series %}
+{% assign card_posts = r_posts | where: 'series', card_series.key | sort: 'series_order' %}
+{% if card_posts.size > 0 %}
+<article class="reading-series-card" data-reading-series="{{ card_series.key }}">
+  <p class="reading-kicker">{{ card_posts.size }} {{ r_text.chapters }}</p>
+  <h3><a href="{{ '/series/' | append: card_series.key | append: r_suffix | append: '/' | relative_url }}">{{ card_series.title[r_lang] | default: card_series.title.en }}</a></h3>
+  <p>{{ card_series.description[r_lang] | default: card_series.description.en }}</p>
+  <p class="reading-audience"><strong>{{ r_text.audience }}</strong> · {{ card_series.audience[r_lang] | default: card_series.audience.en }}</p>
+  <a class="reading-more" href="{{ '/series/' | append: card_series.key | append: r_suffix | append: '/' | relative_url }}">{{ r_text.open_series }} <span aria-hidden="true">→</span></a>
+</article>
+{% endif %}

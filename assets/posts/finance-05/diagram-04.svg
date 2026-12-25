@@ -1,0 +1,20 @@
+<svg width="500" height="400" viewBox="0 0 500 400" xmlns="http://www.w3.org/2000/svg">
+  <rect width="500" height="400" fill="#ffffff" />
+  <line x1="60" y1="340" x2="460" y2="340" stroke="#000" stroke-width="2" marker-end="url(#arrow)" />
+  <line x1="60" y1="340" x2="60" y2="40" stroke="#000" stroke-width="2" marker-end="url(#arrow)" />
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" />
+    </marker>
+  </defs>
+  <text x="465" y="355" font-family="Arial, sans-serif" font-size="14" font-weight="bold">Y</text>
+  <text x="20" y="35" font-family="Arial, sans-serif" font-size="14" font-weight="bold">利率, r</text>
+  <path d="M 100 60 Q 250 200 440 300" stroke="#d32f2f" stroke-width="3" fill="none" />
+  <text x="445" y="305" font-family="Arial, sans-serif" font-size="16" font-style="italic" font-weight="bold" fill="#d32f2f">IS</text>
+  <path d="M 80 320 Q 250 200 420 50" stroke="#1976d2" stroke-width="3" fill="none" />
+  <text x="425" y="55" font-family="Arial, sans-serif" font-size="16" font-style="italic" font-weight="bold" fill="#1976d2">LM</text>
+  <line x1="256" y1="184" x2="60" y2="184" stroke="#666" stroke-width="1.5" stroke-dasharray="5,5" />
+  <line x1="256" y1="184" x2="256" y2="340" stroke="#666" stroke-width="1.5" stroke-dasharray="5,5" />
+  <circle cx="256" cy="184" r="5" fill="#000" />
+  <text x="160" y="390" font-family="SimSun, serif" font-size="14" font-weight="bold">图IS—LM 模型中的均衡</text>
+</svg>

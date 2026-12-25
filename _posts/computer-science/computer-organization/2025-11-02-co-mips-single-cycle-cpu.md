@@ -10,6 +10,11 @@ tags:
   - Verilog
 columns:
   - computer-organization
+reading_id: co-mips-single-cycle-cpu
+topics: [computer-science]
+series: computer-organization
+series_order: 6
+takeaways: ["阅读资料", "设计过程"]
 ---
 
 ## 阅读资料

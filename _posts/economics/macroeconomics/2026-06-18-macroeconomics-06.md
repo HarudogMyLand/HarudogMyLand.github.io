@@ -9,6 +9,11 @@ tags:
 columns:
   - macroeconomics
 mathjax: true
+reading_id: macroeconomics-06
+topics: [economics]
+series: macroeconomics
+series_order: 6
+takeaways: ["劳动力市场概况", "工资决定：工人视角", "价格决定：公司视角"]
 ---
 
 > 在中期，经济倾向于向与自然失业率对应的产出水平回归
@@ -31,35 +36,11 @@ mathjax: true
 > 假设一个机场挤满了乘客，一种原因可能是该机场非常繁忙，有许多飞机起飞和降落，而众多乘客也迅速出入于机场之间；另一种原因可能是坏天气延误了航班导致乘客滞留，乘客在等待天气转好。
 > 在两种情况下乘客人数可能是相同的，但他们的情形却是完全不同的。在第二种情形的乘客多半会更沮丧。
 
-<svg width="600" height="450" viewBox="0 0 600 450" xmlns="http://www.w3.org/2000/svg" style="background-color: white; font-family: sans-serif;">
-  <defs>
-    <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
-      <polygon points="0 0, 10 3.5, 0 7" fill="#000" />
-    </marker>
-  </defs>
-  <circle cx="300" cy="120" r="50" fill="none" stroke="black" stroke-width="1.5" />
-  <text x="300" y="115" text-anchor="middle" font-size="16">就业:</text>
-  <text x="300" y="140" text-anchor="middle" font-size="16">132.4</text>
-  <circle cx="200" cy="330" r="50" fill="none" stroke="black" stroke-width="1.5" />
-  <text x="200" y="325" text-anchor="middle" font-size="16">失业: 8.4</text>
-  <circle cx="400" cy="330" r="50" fill="none" stroke="black" stroke-width="1.5" />
-  <text x="400" y="325" text-anchor="middle" font-size="16">非劳动力</text>
-  <text x="400" y="350" text-anchor="middle" font-size="16">73.3</text>
-  <path d="M 280,75 Q 300,20 320,75" fill="none" stroke="black" stroke-width="1" marker-end="url(#arrowhead)" />
-  <text x="300" y="45" text-anchor="middle" font-size="14">3.1</text>
-  <path d="M 270,165 L 220,285" fill="none" stroke="black" stroke-width="1" marker-end="url(#arrowhead)" />
-  <text x="235" y="215" text-anchor="middle" font-size="14" transform="rotate(-65, 235, 215)">1.8</text>
-  <path d="M 245,290 L 290,175" fill="none" stroke="black" stroke-width="1" marker-end="url(#arrowhead)" />
-  <text x="275" y="240" text-anchor="middle" font-size="14" transform="rotate(-65, 275, 240)">2.1</text>
-  <path d="M 325,165 L 380,285" fill="none" stroke="black" stroke-width="1" marker-end="url(#arrowhead)" />
-  <text x="365" y="215" text-anchor="middle" font-size="14" transform="rotate(65, 365, 215)">3.6</text>
-  <path d="M 355,290 L 310,175" fill="none" stroke="black" stroke-width="1" marker-end="url(#arrowhead)" />
-  <text x="325" y="240" text-anchor="middle" font-size="14" transform="rotate(65, 325, 240)">3.3</text>
-  <path d="M 255,340 L 345,340" fill="none" stroke="black" stroke-width="1" marker-end="url(#arrowhead)" />
-  <text x="300" y="360" text-anchor="middle" font-size="14">1.9</text>
-  <path d="M 345,320 L 255,320" fill="none" stroke="black" stroke-width="1" marker-end="url(#arrowhead)" />
-  <text x="300" y="310" text-anchor="middle" font-size="14">1.8</text>
-</svg>
+
+
+{% include figure.html src="/assets/posts/macroeconomics-06/diagram-01.svg" alt="劳动力市场统计" caption="劳动力市场统计" %}
+
+
 
 这张图来自 Fleischman and Fallick 编制的计算序列，数据来自于 http://www.federalreserve.gov/econresdata/researchdata.htm
 
@@ -118,124 +99,21 @@ $$F(u_n, z) = \frac{1}{1+m}$$
 
 这个方程决定了自然失业率与 $$z$$ ,$$m$$ 的关系。其中均衡的 $$u_{m}$$ 失业率称为**自然失业率**。改变 $$z,m$$ 就会相应地影响 $$u_{m}$$ 的动态平衡。例如，增加失业救济金发放：
 
-<svg width="800" height="520" viewBox="0 0 800 520" xmlns="http://www.w3.org/2000/svg">
-  <!-- 背景 -->
-  <rect width="800" height="520" fill="white"/>
-  <!-- 坐标轴（原点在左下） -->
-  <line x1="120" y1="420" x2="120" y2="80" stroke="#000" stroke-width="2"/>
-  <line x1="120" y1="420" x2="720" y2="420" stroke="#000" stroke-width="2"/>
-  <!-- 坐标轴箭头 -->
-  <polygon points="120,60 114,74 126,74" fill="#000"/>
-  <polygon points="740,420 726,414 726,426" fill="#000"/>
-  <!-- 坐标轴文字 -->
-  <text x="40" y="260" transform="rotate(-90 40,260)" font-size="16">
-    实际工资 W/P
-  </text>
-  <text x="680" y="460" font-size="16">
-    失业率 u
-  </text>
-  <!-- PS 水平线 -->
-  <line x1="120" y1="260" x2="720" y2="260" stroke="#000" stroke-width="2"/>
-  <text x="730" y="265" font-size="14">PS</text>
-  <!-- WS 曲线（明确经过 A） -->
-  <!-- A = (300,260) -->
-  <path d="M200 180
-           C 250 220, 280 245, 300 260
-           C 360 300, 460 360, 620 400"
-        fill="none" stroke="#888" stroke-width="2"/>
-  <text x="630" y="405" font-size="14" fill="#888">WS</text>
-  <!-- WS' 曲线（明确经过 A'） -->
-  <!-- A' = (420,260) -->
-  <path d="M260 130
-           C 330 200, 380 235, 420 260
-           C 500 310, 600 350, 700 380"
-        fill="none" stroke="#000" stroke-width="2.5"/>
-  <text x="710" y="385" font-size="14">WS′</text>
-  <!-- A 点 -->
-  <circle cx="300" cy="260" r="4" fill="#000"/>
-  <text x="285" y="245" font-size="14">A</text>
-  <!-- A' 点 -->
-  <circle cx="420" cy="260" r="4" fill="#000"/>
-  <text x="405" y="245" font-size="14">A′</text>
-  <!-- 垂直虚线到 x 轴 -->
-  <line x1="300" y1="260" x2="300" y2="420"
-        stroke="#000" stroke-dasharray="6,6"/>
-  <line x1="420" y1="260" x2="420" y2="420"
-        stroke="#000" stroke-dasharray="6,6"/>
-  <!-- u_n 与 u_n' -->
-  <text x="285" y="445" font-size="14">uₙ</text>
-  <text x="405" y="445" font-size="14">uₙ′</text>
-  <!-- WS 上移箭头 -->
-  <line x1="260" y1="190" x2="260" y2="150" stroke="#000" stroke-width="2"/>
-  <polygon points="260,140 254,152 266,152" fill="#000"/>
-  <!-- 标题 -->
-  <text x="400" y="40" text-anchor="middle"
-        font-size="18" font-weight="bold">
-    失业救济金和自然失业率
-  </text>
-</svg>
+
+
+{% include figure.html src="/assets/posts/macroeconomics-06/diagram-02.svg" alt="失业救济金和自然失业率" caption="失业救济金和自然失业率" %}
+
+
 
 救济金的增加导致 $$z$$ 的增加，在给定失业率的情况下，增加了工资，工资制定曲线向上移动。即：在既定失业率下，失业救济金增加导致实际工资增加，高失业率促使实际工资回到企业愿意支付的水平。
 
 另一个例子是反托拉斯立法，也就是针对 $$m$$ 做文章。反垄断法的严格执行将会给予市场寡头当头一棒，迫使其降低 $$m$$ 的值。因此，自然失业率将会下降。
 
-<svg width="800" height="520" viewBox="0 0 800 520" xmlns="http://www.w3.org/2000/svg">
-  <!-- 背景 -->
-  <rect width="800" height="520" fill="white"/>
-  <!-- 坐标轴（原点在左下） -->
-  <line x1="120" y1="420" x2="120" y2="80" stroke="#000" stroke-width="2"/>
-  <line x1="120" y1="420" x2="720" y2="420" stroke="#000" stroke-width="2"/>
-  <!-- 坐标轴箭头 -->
-  <polygon points="120,60 114,74 126,74" fill="#000"/>
-  <polygon points="740,420 726,414 726,426" fill="#000"/>
-  <!-- 坐标轴文字 -->
-  <text x="35" y="260" transform="rotate(-90 35,260)" font-size="16">
-    实际工资 W/P
-  </text>
-  <text x="680" y="460" font-size="16">
-    失业率 u
-  </text>
-  <!-- PS 水平线 -->
-  <line x1="120" y1="240" x2="720" y2="240" stroke="#000" stroke-width="2"/>
-  <text x="730" y="245" font-size="14">PS</text>
-  <!-- PS' 水平线 -->
-  <line x1="120" y1="300" x2="720" y2="300" stroke="#000" stroke-width="2"/>
-  <text x="730" y="305" font-size="14">PS′</text>
-  <!-- WS 曲线（穿过 A 与 A'） -->
-  <path d="
-    M 240 100
-    C 270 170, 290 215, 300 240
-    C 340 285, 390 295, 420 300
-    C 520 330, 620 360, 700 390
-  "
-        fill="none" stroke="#000" stroke-width="2.5"/>
-  <text x="710" y="395" font-size="14">WS</text>
-  <!-- A 点 -->
-  <circle cx="300" cy="240" r="4" fill="#000"/>
-  <text x="285" y="225" font-size="14">A</text>
-  <!-- A' 点 -->
-  <circle cx="420" cy="300" r="4" fill="#000"/>
-  <text x="405" y="285" font-size="14">A′</text>
-  <!-- 垂直虚线 -->
-  <line x1="300" y1="240" x2="300" y2="420"
-        stroke="#000" stroke-dasharray="6,6"/>
-  <line x1="420" y1="300" x2="420" y2="420"
-        stroke="#000" stroke-dasharray="6,6"/>
-  <!-- u_n 与 u_n' -->
-  <text x="285" y="445" font-size="14">uₙ</text>
-  <text x="405" y="445" font-size="14">uₙ′</text>
-  <!-- 左侧工资标注（向左微调，避免与坐标轴重合） -->
-  <text x="60" y="245" font-size="14">1/(1+m)</text>
-  <text x="60" y="305" font-size="14">1/(1+m′)</text>
-  <!-- 向下箭头（价格加成上升） -->
-  <line x1="500" y1="255" x2="500" y2="285" stroke="#000" stroke-width="2"/>
-  <polygon points="500,295 494,283 506,283" fill="#000"/>
-  <!-- 标题 -->
-  <text x="400" y="40" text-anchor="middle"
-        font-size="18" font-weight="bold">
-    价格加成和自然失业率
-  </text>
-</svg>
+
+
+{% include figure.html src="/assets/posts/macroeconomics-06/diagram-03.svg" alt="价格加成和自然失业率" caption="价格加成和自然失业率" %}
+
+
 
 $$z,m$$ 都是结构性经济变量，所以 $$u_{n}$$ 更应该称为结构性失业率，不过至今该名称都没有被普遍采用。
 

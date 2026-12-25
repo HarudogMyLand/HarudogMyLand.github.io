@@ -9,6 +9,11 @@ tags:
 columns:
   - macroeconomics
 mathjax: true
+reading_id: macroeconomics-08
+topics: [economics]
+series: macroeconomics
+series_order: 8
+takeaways: ["IS-LM-PC 模型", "动态调整", "财政整合"]
 ---
 
  IS-LM-PC 模型是一个整合模型，讨论经济如何从短期波动回归到“自然率”水平。

@@ -1,0 +1,50 @@
+<svg width="600" height="550" viewBox="0 0 600 550" xmlns="http://www.w3.org/2000/svg">
+  <!-- 定义箭头标记 -->
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#000" />
+    </marker>
+  </defs>
+  <!-- 背景 -->
+  <rect width="100%" height="100%" fill="white" />
+  <!-- 坐标轴 -->
+  <!-- Y轴 -->
+  <line x1="50" y1="450" x2="50" y2="50" stroke="black" stroke-width="2" marker-end="url(#arrow)" />
+  <!-- X轴 -->
+  <line x1="50" y1="450" x2="550" y2="450" stroke="black" stroke-width="2" marker-end="url(#arrow)" />
+  <!-- 轴标签 -->
+  <text x="560" y="455" font-family="Arial, sans-serif" font-size="14" font-weight="bold">Income, Y</text>
+  <text x="30" y="40" font-family="Arial, sans-serif" font-size="14" font-weight="bold" transform="rotate(-90, 40, 250)" text-anchor="middle">Demand Z, Production Y</text>
+  <!-- 45度线 (生产线 Y=Z) -->
+  <!-- 起点(50,450) 终点(450,50) -->
+  <line x1="50" y1="450" x2="450" y2="50" stroke="#666666" stroke-width="2" />
+  <text x="320" y="130" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#333">Production</text>
+  <text x="400" y="100" font-family="Arial, sans-serif" font-size="12" fill="#666">Slope = 1</text>
+  <!-- 需求曲线 ZZ -->
+  <!-- 截距设在(50, 320), 均衡点设在(300, 200) -->
+  <!-- 延长线至 (500, 104) -->
+  <line x1="50" y1="320" x2="500" y2="104" stroke="#C71585" stroke-width="3" />
+  <text x="460" y="150" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#C71585">ZZ</text>
+  <text x="460" y="175" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#C71585">Demand</text>
+  <text x="400" y="210" font-family="Arial, sans-serif" font-size="12" fill="#333">Slope = c<tspan dy="3" font-size="10">1</tspan></text>
+  <!-- 均衡点 A -->
+  <circle cx="300" cy="200" r="4" fill="black" />
+  <text x="290" y="190" font-family="Arial, sans-serif" font-size="14" font-weight="bold">A</text>
+  <!-- 虚线投影 -->
+  <line x1="300" y1="200" x2="300" y2="450" stroke="#666" stroke-width="1.5" stroke-dasharray="5,5" />
+  <line x1="300" y1="200" x2="50" y2="200" stroke="#666" stroke-width="1.5" stroke-dasharray="5,5" />
+  <!-- 投影标签 -->
+  <text x="300" y="470" font-family="Arial, sans-serif" font-size="14" text-anchor="middle">Y</text>
+  <text x="35" y="205" font-family="Arial, sans-serif" font-size="14" text-anchor="end">Y</text>
+  <!-- 均衡点说明文字 -->
+  <text x="310" y="220" font-family="Arial, sans-serif" font-size="13">Equilibrium Point:</text>
+  <text x="310" y="238" font-family="Arial, sans-serif" font-size="13">Y = Z</text>
+  <!-- 自发支出标记 (Autonomous Spending) -->
+  <!-- 大括号 -->
+  <path d="M45,320 Q35,320 35,330 L35,375 Q35,385 25,385 Q35,385 35,395 L35,440 Q35,450 45,450" fill="none" stroke="#333" stroke-width="1.5"/>
+  <text x="60" y="380" font-family="Arial, sans-serif" font-size="12" fill="#333">Autonomous</text>
+  <text x="60" y="395" font-family="Arial, sans-serif" font-size="12" fill="#333">Spending</text>
+  <!-- 45度角标记 -->
+  <path d="M80,450 A30,30 0 0,0 72,428" fill="none" stroke="#666" stroke-width="1"/>
+  <text x="85" y="440" font-family="Arial, sans-serif" font-size="11" font-weight="bold">45°</text>
+</svg>

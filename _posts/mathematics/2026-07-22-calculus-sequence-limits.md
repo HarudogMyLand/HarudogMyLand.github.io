@@ -9,6 +9,9 @@ tags:
 columns:
   - mathematics
 mathjax: true
+reading_id: calculus-sequence-limits
+topics: [mathematics]
+takeaways: ["第 13 题", "第 14 题"]
 ---
 
 **定理**：如果一个序列收敛，则其 Cesàro 均值收敛于同一个极限

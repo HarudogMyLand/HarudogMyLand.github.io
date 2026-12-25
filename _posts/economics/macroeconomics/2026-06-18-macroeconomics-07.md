@@ -9,6 +9,11 @@ tags:
 columns:
   - macroeconomics
 mathjax: true
+reading_id: macroeconomics-07
+topics: [economics]
+series: macroeconomics
+series_order: 7
+takeaways: ["理论假定", "菲利普斯曲线与自然失业率"]
 ---
 
 {% raw %}

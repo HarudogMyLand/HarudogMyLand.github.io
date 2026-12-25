@@ -9,6 +9,11 @@ tags:
 columns:
   - microeconomics
 mathjax: true
+reading_id: microeconomics-01
+topics: [economics]
+series: microeconomics
+series_order: 1
+takeaways: ["稀缺与理性", "如何分析一个市场", "供需模型的引入"]
 ---
 
 你手里有100元的生活费，要在食堂解决一天的伙食。是吃一顿丰盛的午餐导致晚餐泡面，还是三餐均衡？这种精打细算，其实已经触及了经济学的核心。同样，一个奶茶店老板决定今天准备多少杯珍珠奶茶，也是在做一个类似的决策。微观经济学的核心就是决策，其重点内容就在于研究经济主体如何在有限资源下，为了获取最大化利益而进行决策。

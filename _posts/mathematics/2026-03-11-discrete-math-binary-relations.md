@@ -9,6 +9,11 @@ tags:
 columns:
   - mathematics
 mathjax: true
+reading_id: discrete-math-binary-relations
+topics: [mathematics]
+series: discrete-mathematics
+series_order: 2
+takeaways: ["2.1 关系的表示与基本运算", "2.2 关系的五大性质", "2.3 关系的闭包 (Closure)"]
 ---
 
 > **💡 考情综述**

@@ -1,0 +1,7 @@
+{% capture figure_lang %}{% include document-language.html document=page %}{% endcapture %}
+<figure class="article-figure">
+  <a href="{{ include.src | relative_url }}" aria-label="{{ include.alt | escape }} — {{ site.data.reading_i18n[figure_lang].figure | default: site.data.reading_i18n.en.figure }}">
+    <img src="{{ include.src | relative_url }}" alt="{{ include.alt | escape }}" loading="lazy" decoding="async">
+  </a>
+  {% if include.caption %}<figcaption>{{ include.caption | escape }} · <a href="{{ include.src | relative_url }}">{{ site.data.reading_i18n[figure_lang].figure | default: site.data.reading_i18n.en.figure }}</a></figcaption>{% endif %}
+</figure>

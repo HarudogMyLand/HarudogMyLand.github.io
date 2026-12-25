@@ -9,6 +9,11 @@ tags:
 columns:
   - mathematics
 mathjax: true
+reading_id: discrete-math-set-theory
+topics: [mathematics]
+series: discrete-mathematics
+series_order: 1
+takeaways: ["1.1 集合与元素", "1.2 集合间的关系", "1.3 集合的运算"]
 ---
 
 > **💡 考情综述**

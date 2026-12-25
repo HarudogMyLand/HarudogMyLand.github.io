@@ -18,6 +18,8 @@
     </p>
   </header>
 
+  {% include reading-activity.html posts=archive_posts %}
+
   <div class="archive-hub__mode" role="tablist" aria-label="{{ t.mode_label }}">
     <button type="button" id="archive-tab-time" class="archive-hub__mode-button is-active" data-archive-mode="time" role="tab" aria-selected="true" aria-controls="archive-panel-time" tabindex="0">
       <i class="fas fa-calendar-alt" aria-hidden="true"></i>

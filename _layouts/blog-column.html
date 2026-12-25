@@ -2,20 +2,17 @@
 layout: archive
 ---
 
-{% assign column = site.data.blog_columns | where: "key", page.column_key | first %}
-{% assign column_posts = site.posts | where_exp: "post", "post.columns contains page.column_key" %}
-{% capture column_lang %}{% include document-language.html document=page %}{% endcapture %}
-{% assign column_i18n = site.data.blog_i18n[column_lang] | default: site.data.blog_i18n.en %}
-
-<div class="blog-theme-toolbar">
-  {% include blog-theme-picker.html id="blog-column-theme-choice" %}
+{% include reading-context.html %}
+{% assign column = site.data.blog_columns | where: 'key', page.column_key | first %}
+{% assign column_posts = r_posts | where_exp: 'post', 'post.columns contains page.column_key' %}
+{% assign column_i18n = site.data.blog_i18n[r_lang] | default: site.data.blog_i18n.en %}
+<div class="blog-theme-toolbar">{% include blog-theme-picker.html id="blog-column-theme-choice" %}</div>
+<div class="reading-room">
+  {% include reading-links.html %}
+  <header class="reading-header"><p class="reading-kicker">{{ r_text.topics }}</p><h1>{{ column[column_i18n.title_field] | default: column.title }}</h1><p>{{ column[column_i18n.description_field] | default: column.description }}</p></header>
+  {% assign column_series_keys = column_posts | map: 'series' | compact | uniq %}
+  <div class="reading-series-grid">{% for key in column_series_keys %}{% assign column_series = site.data.reading.series | where: 'key', key | first %}{% include reading-series-card.html series=column_series %}{% endfor %}</div>
+  {% assign independent_posts = column_posts | where_exp: 'post', 'post.series == nil' %}
+  {% if independent_posts.size > 0 %}<section class="reading-section"><h2>{{ r_text.standalone }}</h2>{% include post-browser.html posts=independent_posts column=page.column_key %}</section>{% endif %}
+  {% if column_posts.size == 0 %}<p class="reading-empty">{{ r_text.empty }}</p>{% endif %}
 </div>
-
-<article class="blog-column-page">
-  {% assign column_home = '/year-archive/' %}
-  {% if column_lang == 'zh-CN' %}{% assign column_home = '/year-archive-CN/' %}{% endif %}
-  <p><a href="{{ column_home | relative_url }}">← {{ column_i18n.browser.all_posts }}</a></p>
-  <h1>{% if column %}{{ column[column_i18n.title_field] | default: column.title }}{% else %}{{ page.column_key }}{% endif %}</h1>
-  {% if column %}<p>{{ column[column_i18n.description_field] | default: column.description }}</p>{% endif %}
-  {% include post-browser.html posts=column_posts column=page.column_key %}
-</article>

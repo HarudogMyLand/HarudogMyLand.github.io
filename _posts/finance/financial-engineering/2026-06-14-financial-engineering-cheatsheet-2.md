@@ -10,6 +10,11 @@ tags:
   - Cheat Sheet
 columns:
   - financial-engineering
+reading_id: financial-engineering-cheatsheet-2
+topics: [finance]
+series: financial-engineering-review
+series_order: 2
+takeaways: ["Cheat Sheet"]
 ---
 
 ## Cheat Sheet

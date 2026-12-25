@@ -10,6 +10,11 @@ tags:
 columns:
   - financial-engineering
 mathjax: true
+reading_id: financial-engineering-03
+topics: [finance]
+series: financial-engineering
+series_order: 3
+takeaways: ["1. 符号与基本假设", "2. 无收益资产远期定价", "3. 有收益资产远期定价"]
 ---
 
 ## 学习目标

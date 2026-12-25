@@ -9,6 +9,11 @@ tags:
 columns:
   - microeconomics
 mathjax: true
+reading_id: microeconomics-02
+topics: [economics]
+series: microeconomics
+series_order: 2
+takeaways: ["市场供求", "预算约束"]
 ---
 
 在导论中，我们了解到经济学是研究人们如何在资源稀缺的条件下做出决策的学问。那么，这些决策具体是如何做出的？本节我们进入基础的市场供求关系，并由此进入消费者理论。

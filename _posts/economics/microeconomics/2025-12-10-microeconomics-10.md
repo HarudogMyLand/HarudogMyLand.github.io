@@ -9,6 +9,10 @@ tags:
 columns:
   - microeconomics
 mathjax: true
+reading_id: microeconomics-10
+topics: [economics]
+series: microeconomics
+series_order: 10
 ---
 
 在前两章，我们考察了市场的两个极端：完全竞争（原子式的众多小厂商）和完全垄断（一个厂商独占市场）。然而，现实世界中的大多数行业，比如汽车、航空、电信、电商平台，既不是原子式的，也不是独家垄断的。它们通常由几家规模庞大的企业主导，这些企业之间存在激烈的竞争，同时又深刻地相互依赖。这种市场结构，就是**寡头垄断**。

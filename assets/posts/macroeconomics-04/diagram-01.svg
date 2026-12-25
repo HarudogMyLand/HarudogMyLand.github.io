@@ -1,0 +1,38 @@
+<svg width="600" height="500" viewBox="0 0 600 500" xmlns="http://www.w3.org/2000/svg">
+  <!-- 定义箭头标记 -->
+  <defs>
+    <!-- 坐标轴箭头 -->
+    <marker id="axisArrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="black" />
+    </marker>
+    <!-- 移动指示箭头 -->
+    <marker id="moveArrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="black" />
+    </marker>
+  </defs>
+  <!-- 背景 -->
+  <rect width="100%" height="100%" fill="white" />
+  <!-- 1. 坐标轴 -->
+  <!-- Y轴: Interest rate i -->
+  <line x1="60" y1="450" x2="60" y2="50" stroke="black" stroke-width="1.5" marker-end="url(#axisArrow)" />
+  <!-- X轴: Money M -->
+  <line x1="60" y1="450" x2="560" y2="450" stroke="black" stroke-width="1.5" marker-end="url(#axisArrow)" />
+  <!-- 轴标签 -->
+  <text x="45" y="250" font-family="Arial, sans-serif" font-size="14" transform="rotate(-90, 45, 250)" text-anchor="middle">Interest rate, i</text>
+  <text x="560" y="475" font-family="Arial, sans-serif" font-size="14" text-anchor="end">Money, M</text>
+  <!-- 2. 需求曲线 (向下倾斜) -->
+  <!-- 曲线 Md (左侧) -->
+  <!-- 使用贝塞尔曲线 (Q) 模拟弧度 -->
+  <path d="M 130 50 Q 140 350 420 420" fill="none" stroke="black" stroke-width="2" />
+  <!-- 曲线 Md' (右侧，移动后) -->
+  <path d="M 230 50 Q 240 350 520 420" fill="none" stroke="black" stroke-width="2" />
+  <!-- 5. 曲线标签 -->
+  <!-- Md 标签 -->
+  <text x="360" y="380" font-family="Arial, sans-serif" font-size="14" font-weight="bold">Md</text>
+  <text x="360" y="400" font-family="Arial, sans-serif" font-size="12">(for nominal</text>
+  <text x="360" y="415" font-family="Arial, sans-serif" font-size="12">income $Y)</text>
+  <!-- Md' 标签 -->
+  <text x="460" y="350" font-family="Arial, sans-serif" font-size="14" font-weight="bold">Md'</text>
+  <text x="460" y="370" font-family="Arial, sans-serif" font-size="12">(for</text>
+  <text x="460" y="385" font-family="Arial, sans-serif" font-size="12">$Y' > $Y)</text>
+</svg>

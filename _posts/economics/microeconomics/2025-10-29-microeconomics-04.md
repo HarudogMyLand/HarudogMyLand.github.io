@@ -9,6 +9,11 @@ tags:
 columns:
   - microeconomics
 mathjax: true
+reading_id: microeconomics-04
+topics: [economics]
+series: microeconomics
+series_order: 4
+takeaways: ["显示偏好", "需求"]
 ---
 
 在前两节中，我们构建了消费者选择的理论框架：消费者在预算约束的限制下，根据自身的偏好（由效用函数描述）做出最优选择。这听起来很完美，但这里存在一个问题：偏好是看不见、摸不着的。我们如何知道消费者的偏好是什么？我们又如何验证我们关于偏好的理论假设是否正确？

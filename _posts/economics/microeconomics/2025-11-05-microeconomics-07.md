@@ -9,6 +9,10 @@ tags:
 columns:
   - microeconomics
 mathjax: true
+reading_id: microeconomics-07
+topics: [economics]
+series: microeconomics
+series_order: 7
 ---
 
 我们完成了对消费者的完整分析。我们知道了需求从何而来。现在，是时候转向市场生产者。

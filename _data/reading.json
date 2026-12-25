@@ -1,0 +1,242 @@
+{
+  "topics": [
+    {
+      "key": "computer-science",
+      "title": {
+        "en": "Computer science",
+        "zh-CN": "计算机科学"
+      },
+      "description": {
+        "en": "Hardware, operating systems and practical tools.",
+        "zh-CN": "从硬件组成、操作系统到日常工具。"
+      }
+    },
+    {
+      "key": "economics",
+      "title": {
+        "en": "Economics",
+        "zh-CN": "经济学"
+      },
+      "description": {
+        "en": "Microeconomics and macroeconomics, along separate reading paths.",
+        "zh-CN": "沿微观与宏观两条路径理解经济学。"
+      }
+    },
+    {
+      "key": "finance",
+      "title": {
+        "en": "Finance",
+        "zh-CN": "金融"
+      },
+      "description": {
+        "en": "Foundations, derivatives and concise revision notes.",
+        "zh-CN": "金融基础、衍生品与复习速查。"
+      }
+    },
+    {
+      "key": "mathematics",
+      "title": {
+        "en": "Mathematics",
+        "zh-CN": "数学"
+      },
+      "description": {
+        "en": "Discrete mathematics and calculus notes.",
+        "zh-CN": "离散数学与微积分的学习记录。"
+      }
+    },
+    {
+      "key": "writing",
+      "title": {
+        "en": "Writing & the website",
+        "zh-CN": "写作与网站"
+      },
+      "description": {
+        "en": "Publishing notes and the history of this site.",
+        "zh-CN": "写作发布经验与本站的演变记录。"
+      }
+    }
+  ],
+  "series": [
+    {
+      "key": "computer-organization",
+      "topic": "computer-science",
+      "title": {
+        "en": "Computer organization notes",
+        "zh-CN": "计算机组成笔记"
+      },
+      "description": {
+        "en": "Start with the course overview, then preparation, MIPS and CPU implementation.",
+        "zh-CN": "先了解课程，再读预习、MIPS 和 CPU 实现记录。"
+      },
+      "audience": {
+        "en": "Readers preparing for the CO course and hardware labs.",
+        "zh-CN": "准备学习计算机组成、参加硬件实验的同学。"
+      }
+    },
+    {
+      "key": "operating-systems",
+      "topic": "computer-science",
+      "title": {
+        "en": "MOS lab notes",
+        "zh-CN": "MOS 操作系统实验"
+      },
+      "description": {
+        "en": "Follow labs 1–6 through the operating system experiments.",
+        "zh-CN": "按 Lab 1–6 的顺序阅读操作系统实验记录。"
+      },
+      "audience": {
+        "en": "Readers working through the MOS labs.",
+        "zh-CN": "正在完成 MOS 实验、需要对照实现思路的同学。"
+      }
+    },
+    {
+      "key": "microeconomics",
+      "topic": "economics",
+      "title": {
+        "en": "Microeconomics course notes",
+        "zh-CN": "微观经济学课程笔记"
+      },
+      "description": {
+        "en": "Read the numbered course notes in order.",
+        "zh-CN": "按课程编号依次阅读微观经济学笔记。"
+      },
+      "audience": {
+        "en": "Readers learning or revisiting microeconomics.",
+        "zh-CN": "学习或回顾微观经济学的读者。"
+      }
+    },
+    {
+      "key": "macroeconomics",
+      "topic": "economics",
+      "title": {
+        "en": "Macroeconomics course notes",
+        "zh-CN": "宏观经济学课程笔记"
+      },
+      "description": {
+        "en": "Begin with the introduction, then follow the existing course chapters.",
+        "zh-CN": "从导论出发，按已有章节理解宏观经济学模型。"
+      },
+      "audience": {
+        "en": "Readers learning macroeconomics and its models.",
+        "zh-CN": "希望梳理宏观经济学概念与模型的读者。"
+      }
+    },
+    {
+      "key": "finance-foundations",
+      "topic": "finance",
+      "title": {
+        "en": "Finance foundations",
+        "zh-CN": "金融学基础"
+      },
+      "description": {
+        "en": "A numbered path through the fundamentals of finance.",
+        "zh-CN": "按章节梳理金融学的基础概念与工具。"
+      },
+      "audience": {
+        "en": "Readers who want a foundation before studying derivatives.",
+        "zh-CN": "希望建立金融基础、为衍生品学习做准备的读者。"
+      }
+    },
+    {
+      "key": "financial-engineering",
+      "topic": "finance",
+      "title": {
+        "en": "Financial engineering course notes",
+        "zh-CN": "金融工程课程笔记"
+      },
+      "description": {
+        "en": "Follow the course chapters to study concepts and pricing.",
+        "zh-CN": "按课程章节学习金融工程概念与定价思路。"
+      },
+      "audience": {
+        "en": "Readers studying financial engineering systematically.",
+        "zh-CN": "希望系统学习金融工程的读者。"
+      }
+    },
+    {
+      "key": "financial-engineering-review",
+      "topic": "finance",
+      "title": {
+        "en": "Financial engineering quick review",
+        "zh-CN": "金融工程复习速查"
+      },
+      "description": {
+        "en": "Five concise cheat sheets for revisiting material already studied.",
+        "zh-CN": "用五篇 Cheat Sheet 回顾已经学过的内容。"
+      },
+      "audience": {
+        "en": "Readers who know the basics and need a concise revision path.",
+        "zh-CN": "已有基础、需要考前梳理和公式速查的读者。"
+      }
+    },
+    {
+      "key": "discrete-mathematics",
+      "topic": "mathematics",
+      "title": {
+        "en": "Discrete mathematics notes",
+        "zh-CN": "离散数学笔记"
+      },
+      "description": {
+        "en": "Begin with sets, then move to binary relations.",
+        "zh-CN": "从集合论进入二元关系。"
+      },
+      "audience": {
+        "en": "Readers beginning discrete mathematics.",
+        "zh-CN": "正在学习离散数学基础的读者。"
+      }
+    },
+    {
+      "key": "writing-lab",
+      "topic": "writing",
+      "title": {
+        "en": "Publishing & website notes",
+        "zh-CN": "博客发布与网站维护"
+      },
+      "description": {
+        "en": "Publishing basics and historical records of earlier site features.",
+        "zh-CN": "发布入门与早期网站功能的历史记录；旧文不代表当前界面。"
+      },
+      "audience": {
+        "en": "Readers interested in Markdown publishing and this site’s history.",
+        "zh-CN": "关心 Markdown 发布方式与本站演变的读者。"
+      }
+    }
+  ],
+  "relations": [
+    {
+      "from": "financial-engineering",
+      "to": "financial-engineering-review",
+      "reason": {
+        "en": "After studying the concepts, use these concise notes to revise formulas and hedging.",
+        "zh-CN": "学过概念后，用这组速查笔记回顾公式与套期保值方法。"
+      }
+    },
+    {
+      "from": "financial-engineering-review",
+      "to": "financial-engineering",
+      "reason": {
+        "en": "Need the explanation behind a formula? Return to the course chapters on concepts and pricing.",
+        "zh-CN": "公式背后的解释不清楚时，回到课程笔记查阅概念与定价思路。"
+      }
+    },
+    {
+      "from": "financial-engineering",
+      "to": "finance-foundations",
+      "reason": {
+        "en": "Review the foundations of interest rates, time value and asset pricing before going further.",
+        "zh-CN": "继续深入前，可以回顾利率、货币时间价值与资产定价等基础。"
+      }
+    }
+  ],
+  "featured": [
+    "co-course-overview",
+    "macroeconomics-00",
+    "finance-01"
+  ],
+  "home_series": [
+    "operating-systems",
+    "microeconomics",
+    "financial-engineering",
+    "financial-engineering-review"
+  ]
+}

@@ -9,6 +9,10 @@ tags:
 columns:
   - microeconomics
 mathjax: true
+reading_id: microeconomics-11
+topics: [economics]
+series: microeconomics
+series_order: 11
 ---
 
 至此，我们已经完整地分析了产品市场，从消费者的需求到生产者的供给，从完全竞争到垄断寡头。但市场的故事并未结束。厂商生产需要投入，个人提供劳动获取收入。这个发生在要素市场（劳动力市场、资本市场、土地市场）上的交易，构成了经济循环的另一半。在这个市场中，角色发生了有趣的互换：**厂商变成了买家，购买劳动、资本等生产要素；而个人变成了卖家，出售自己的劳动和服务。**

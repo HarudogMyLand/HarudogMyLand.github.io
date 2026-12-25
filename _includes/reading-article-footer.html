@@ -1,0 +1,12 @@
+{% include reading-context.html %}
+{% if page.series %}
+{% assign article_chapters = r_posts | where: 'series', page.series | sort: 'series_order' %}
+<nav class="reading-chapter-pagination" aria-label="{{ r_text.contents }}">
+  {% for chapter in article_chapters %}{% if chapter.url == page.url %}
+    {% unless forloop.first %}{% assign previous_index = forloop.index0 | minus: 1 %}{% assign previous_chapter = article_chapters[previous_index] %}<a rel="prev" href="{{ previous_chapter.url | relative_url }}"><small>← {{ r_text.previous }}</small>{{ previous_chapter.title }}</a>{% endunless %}
+    {% unless forloop.last %}{% assign next_chapter = article_chapters[forloop.index] %}<a rel="next" href="{{ next_chapter.url | relative_url }}"><small>{{ r_text.next }} →</small>{{ next_chapter.title }}</a>{% endunless %}
+  {% endif %}{% endfor %}
+</nav>
+{% endif %}
+{% include reading-related.html series=page.series article=page %}
+{% include reading-links.html %}

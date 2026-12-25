@@ -1,0 +1,93 @@
+<svg width="600" height="850" viewBox="0 0 600 850" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- 定义箭头 -->
+    <marker id="arrowEnd" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="black" />
+    </marker>
+    <!-- 定义紫色箭头 (用于Shift) -->
+    <marker id="shiftArrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#5D5C98" />
+    </marker>
+  </defs>
+  <!-- 背景填充白色 -->
+  <rect width="100%" height="100%" fill="white" />
+  <!-- =========================================
+       图 (a): The Goods Market
+       原点设为 (80, 400)
+       ========================================= -->
+  <text x="50" y="200" font-family="Arial" font-size="16" fill="#333">(a)</text>
+  <!-- 坐标轴 (a) -->
+  <line x1="80" y1="400" x2="80" y2="40" stroke="black" stroke-width="1.5" />
+  <line x1="80" y1="400" x2="550" y2="400" stroke="black" stroke-width="1.5" />
+  <!-- 轴标签 (a) -->
+  <text x="60" y="220" font-family="Arial" font-size="14" font-weight="bold" transform="rotate(-90, 60, 220)" text-anchor="middle">Demand, Z</text>
+  <text x="315" y="435" font-family="Arial" font-size="14" font-weight="bold" text-anchor="middle">Output, Y</text>
+  <!-- 45度线 -->
+  <!-- 起点(80,400), 终点(430, 50) -->
+  <line x1="80" y1="400" x2="430" y2="50" stroke="#333" stroke-width="1.5" />
+  <text x="115" y="390" font-family="Arial" font-size="12" fill="#333">45°</text>
+  <path d="M110,400 A30,30 0 0,0 106,374" fill="none" stroke="#333" stroke-width="1"/>
+  <!-- 设定关键点坐标 -->
+  <!-- Point A (高产出): X=380 (距离原点300). Y必须也距离300 => Y = 400-300 = 100 -->
+  <!-- Point A' (低产出): X=220 (距离原点140). Y必须也距离140 => Y = 400-140 = 260 -->
+  <!-- ZZ 曲线 (低利率 i) -->
+  <!-- 经过点 A(380, 100), 斜率约 0.5 -->
+  <!-- y - 100 = -0.5(x - 380) => 当x=80, y=250. 当x=520, y=30 -->
+  <line x1="80" y1="250" x2="520" y2="30" stroke="#5D5C98" stroke-width="2.5" />
+  <text x="530" y="40" font-family="Arial" font-size="16" font-weight="bold" fill="#5D5C98" font-style="italic">ZZ</text>
+  <text x="460" y="55" font-family="Arial" font-size="14" font-weight="bold" fill="#333">(for <tspan font-style="italic">i</tspan>)</text>
+  <!-- ZZ' 曲线 (高利率 i' > i) -->
+  <!-- 经过点 A'(220, 260), 斜率约 0.5 -->
+  <!-- 向下平移。起点x=80, y=330. 终点x=520, y=110 -->
+  <line x1="80" y1="330" x2="520" y2="110" stroke="#5D5C98" stroke-width="2.5" />
+  <text x="530" y="120" font-family="Arial" font-size="16" font-weight="bold" fill="#5D5C98" font-style="italic">ZZ'</text>
+  <text x="460" y="135" font-family="Arial" font-size="14" font-weight="bold" fill="#333">(for <tspan font-style="italic">i' > i</tspan>)</text>
+  <!-- 移动箭头 -->
+  <line x1="450" y1="80" x2="450" y2="135" stroke="#5D5C98" stroke-width="4" marker-end="url(#shiftArrow)" />
+  <!-- 点 A 和 A' (图 a) -->
+  <circle cx="380" cy="100" r="4" fill="black" />
+  <text x="375" y="90" font-family="Arial" font-size="14" font-weight="bold">A</text>
+  <circle cx="220" cy="260" r="4" fill="black" />
+  <text x="210" y="250" font-family="Arial" font-size="14" font-weight="bold">A'</text>
+  <!-- =========================================
+       图 (b): The IS Curve
+       原点设为 (80, 800)
+       ========================================= -->
+  <text x="50" y="600" font-family="Arial" font-size="16" fill="#333">(b)</text>
+  <!-- 坐标轴 (b) -->
+  <line x1="80" y1="800" x2="80" y2="480" stroke="black" stroke-width="1.5" />
+  <line x1="80" y1="800" x2="550" y2="800" stroke="black" stroke-width="1.5" />
+  <!-- 轴标签 (b) -->
+  <text x="60" y="640" font-family="Arial" font-size="14" font-weight="bold" transform="rotate(-90, 60, 640)" text-anchor="middle">Interest, i</text>
+  <text x="315" y="835" font-family="Arial" font-size="14" font-weight="bold" text-anchor="middle">Output, Y</text>
+  <!-- 垂直虚线连接两个图 -->
+  <!-- 对应 Y (A点 X=380) -->
+  <line x1="380" y1="100" x2="380" y2="800" stroke="#999" stroke-width="1.5" stroke-dasharray="5,5" />
+  <text x="380" y="420" font-family="Arial" font-size="14" font-weight="bold" text-anchor="middle">Y</text>
+  <text x="380" y="820" font-family="Arial" font-size="14" font-weight="bold" text-anchor="middle">Y</text>
+  <!-- 对应 Y' (A'点 X=220) -->
+  <line x1="220" y1="260" x2="220" y2="800" stroke="#999" stroke-width="1.5" stroke-dasharray="5,5" />
+  <text x="220" y="420" font-family="Arial" font-size="14" font-weight="bold" text-anchor="middle">Y'</text>
+  <text x="220" y="820" font-family="Arial" font-size="14" font-weight="bold" text-anchor="middle">Y'</text>
+  <!-- 关键点在图 (b) 上的位置 -->
+  <!-- A: (380, low interest). Let's say y=720 -->
+  <!-- A': (220, high interest). Let's say y=600 -->
+  <!-- IS 曲线 -->
+  <!-- 使用贝塞尔曲线连接 A' 和 A，并向两端延伸 -->
+  <!-- Control points adjusted for smooth convex shape -->
+  <path d="M 140 540 Q 200 700 480 750" fill="none" stroke="#555" stroke-width="2.5" />
+  <text x="490" y="745" font-family="Arial" font-size="16" font-weight="bold" fill="#555" font-style="italic">IS curve</text>
+  <!-- 点 A 和 A' (图 b) -->
+  <!-- A' 位置 (220, ~610 based on curve) -->
+  <!-- 为了精确，我们显式计算或调整曲线经过点。这里手动微调点到曲线上。 -->
+  <!-- 假设 A' 在 (220, 610), A 在 (380, 710) -->
+  <!-- 水平虚线 i 和 i' -->
+  <line x1="80" y1="728" x2="380" y2="728" stroke="#999" stroke-width="1.5" stroke-dasharray="5,5" />
+  <text x="70" y="715" font-family="Arial" font-size="14" font-style="italic" text-anchor="end">i</text>
+  <circle cx="380" cy="728" r="4" fill="black" />
+  <text x="390" y="718" font-family="Arial" font-size="14" font-weight="bold">A</text>
+  <line x1="80" y1="647" x2="220" y2="647" stroke="#999" stroke-width="1.5" stroke-dasharray="5,5" />
+  <text x="70" y="637" font-family="Arial" font-size="14" font-style="italic" text-anchor="end">i'</text>
+  <circle cx="220" cy="647" r="4" fill="black" />
+  <text x="230" y="637" font-family="Arial" font-size="14" font-weight="bold">A'</text>
+</svg>

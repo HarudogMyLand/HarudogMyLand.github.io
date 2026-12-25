@@ -1,0 +1,11 @@
+{% assign preview_post = include.post %}
+<details class="reading-preview">
+  <summary>{{ r_text.preview | default: browser_reading_text.preview }}</summary>
+  <div class="reading-preview__body">
+    <p>{{ preview_post.excerpt | markdownify | strip_html | escape }}</p>
+    {% if preview_post.takeaways.size > 0 %}
+    <strong>{{ r_text.in_article | default: browser_reading_text.in_article }}</strong>
+    <ul>{% for takeaway in preview_post.takeaways limit:3 %}<li>{{ takeaway | escape }}</li>{% endfor %}</ul>
+    {% endif %}
+  </div>
+</details>

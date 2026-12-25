@@ -1,0 +1,7 @@
+{% assign entry_post = include.post %}
+<article class="reading-entry" data-reading-entry>
+  <p class="reading-kicker">{% if include.number %}{{ include.number | prepend: '0' }} / {% endif %}<time datetime="{{ entry_post.date | date_to_xmlschema }}">{{ entry_post.date | date: '%Y-%m-%d' }}</time></p>
+  <h3><a href="{{ entry_post.url | relative_url }}">{{ entry_post.title }}</a></h3>
+  {% unless include.compact %}<p class="reading-entry__summary">{{ entry_post.excerpt | markdownify | strip_html | truncate: 110 | escape }}</p>{% endunless %}
+  {% include reading-preview.html post=entry_post %}
+</article>

@@ -10,6 +10,11 @@ tags:
 columns:
   - financial-engineering
 mathjax: true
+reading_id: financial-engineering-07
+topics: [finance]
+series: financial-engineering
+series_order: 7
+takeaways: ["1. 定价思想", "2. 利率互换的债券组合定价法", "3. 固定利率债券价值"]
 ---
 
 ## 学习目标

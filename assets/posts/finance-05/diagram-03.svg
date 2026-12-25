@@ -1,0 +1,19 @@
+<svg width="500" height="350" viewBox="0 0 500 350" xmlns="http://www.w3.org/2000/svg" style="background-color: #f0f0f0; border: 1px solid #ccc;">
+<defs>
+<marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+<path d="M0,0 L0,6 L9,3 z" fill="#000" />
+</marker>
+</defs>
+<line x1="50" y1="300" x2="50" y2="30" stroke="#000" stroke-width="1.5" marker-end="url(#arrow)" />
+<line x1="50" y1="300" x2="480" y2="300" stroke="#000" stroke-width="1.5" marker-end="url(#arrow)" />
+<text x="25" y="40" font-family="Times New Roman, serif" font-weight="bold" font-size="18" fill="black">r</text>
+<text x="460" y="325" font-family="Times New Roman, serif" font-weight="bold" font-size="16" fill="black">
+<tspan font-style="italic">M/P</tspan>
+</text>
+<path d="M 140 80 C 150 200, 200 240, 420 240" stroke="#000" stroke-width="1.5" fill="none" />
+<text x="85" y="70" font-family="Times New Roman, serif" font-style="italic" font-weight="bold" font-size="16" fill="black">
+L(Y, r)
+</text>
+<line x1="180" y1="300" x2="180" y2="60" stroke="#000" stroke-width="1.5" />
+<line x1="250" y1="300" x2="250" y2="60" stroke="#000" stroke-width="1.5" />
+</svg>

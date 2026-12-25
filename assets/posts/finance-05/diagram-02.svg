@@ -1,0 +1,27 @@
+<svg width="450" height="350" viewBox="0 0 450 350" xmlns="http://www.w3.org/2000/svg" style="background-color: #f5f5f5; border: 1px solid #ccc;">
+<defs>
+        <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+            <path d="M0,0 L0,6 L9,3 z" fill="#000" />
+        </marker>
+    </defs>
+    <line x1="60" y1="300" x2="60" y2="40" stroke="#000" stroke-width="1.5" marker-end="url(#arrow)" />
+    <line x1="60" y1="300" x2="400" y2="300" stroke="#000" stroke-width="1.5" marker-end="url(#arrow)" />
+    <text x="30" y="50" font-family="Times New Roman, serif" font-style="italic" font-size="18" fill="black">r</text>
+    <text x="410" y="305" font-family="Times New Roman, serif" font-style="italic" font-size="18" fill="black">I/S</text>
+    <line x1="110" y1="80" x2="350" y2="260" stroke="#000" stroke-width="2" />
+    <line x1="110" y1="260" x2="350" y2="80" stroke="#000" stroke-width="2" />
+    <text x="120" y="70" font-family="Times New Roman, serif" font-size="18" fill="black">
+        <tspan font-style="italic">I</tspan>(<tspan font-style="italic">r</tspan>)
+    </text>
+    <text x="80" y="250" font-family="Times New Roman, serif" font-size="18" fill="black">
+        <tspan font-style="italic">S</tspan>(<tspan font-style="italic">r</tspan>)
+    </text>
+    <line x1="60" y1="170" x2="230" y2="170" stroke="#000" stroke-width="1" stroke-dasharray="5,3" />
+    <line x1="230" y1="300" x2="230" y2="170" stroke="#000" stroke-width="1" stroke-dasharray="5,3" />
+    <text x="30" y="175" font-family="Times New Roman, serif" font-size="18" fill="black">
+        <tspan font-style="italic">r</tspan>*
+    </text>
+    <text x="210" y="325" font-family="Times New Roman, serif" font-size="18" fill="black">
+        <tspan font-style="italic">I = S</tspan>
+    </text>
+</svg>

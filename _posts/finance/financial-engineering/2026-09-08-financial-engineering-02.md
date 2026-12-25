@@ -10,6 +10,11 @@ tags:
 columns:
   - financial-engineering
 mathjax: true
+reading_id: financial-engineering-02
+topics: [finance]
+series: financial-engineering
+series_order: 2
+takeaways: ["1. 远期合约", "2. 金融远期的主要类型", "3. 期货合约"]
 ---
 
 ## 学习目标

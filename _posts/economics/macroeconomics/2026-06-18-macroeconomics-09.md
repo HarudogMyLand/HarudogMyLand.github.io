@@ -9,6 +9,11 @@ tags:
 columns:
   - macroeconomics
 mathjax: true
+reading_id: macroeconomics-09
+topics: [economics]
+series: macroeconomics
+series_order: 9
+takeaways: ["增长的背景", "考察增长"]
 ---
 
 > 在长期来看……

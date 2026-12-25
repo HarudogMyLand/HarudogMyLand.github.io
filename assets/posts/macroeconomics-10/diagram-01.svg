@@ -1,0 +1,30 @@
+<svg width="600" height="400" viewBox="0 0 600 400" xmlns="http://www.w3.org/2000/svg">
+  <rect width="600" height="400" fill="white" />
+  
+  <defs>
+    <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#666" />
+    </marker>
+  </defs>
+
+  <rect x="50" y="50" width="150" height="60" fill="#A8A8A8" />
+  <text x="125" y="85" font-family="sans-serif" font-size="18" text-anchor="middle" fill="white">资本存量</text>
+
+  <rect x="350" y="50" width="180" height="60" fill="#707070" />
+  <text x="440" y="85" font-family="sans-serif" font-size="18" text-anchor="middle" fill="white">产出/收入</text>
+
+  <rect x="350" y="250" width="180" height="60" fill="#707070" />
+  <text x="440" y="285" font-family="sans-serif" font-size="18" text-anchor="middle" fill="white">储蓄/投资</text>
+
+  <rect x="50" y="250" width="150" height="80" fill="#404040" />
+  <text x="125" y="285" font-family="sans-serif" font-size="18" text-anchor="middle" fill="white">资本存量</text>
+  <text x="125" y="310" font-family="sans-serif" font-size="18" text-anchor="middle" fill="white">的变化</text>
+
+  <line x1="210" y1="80" x2="340" y2="80" stroke="#666" stroke-width="1.5" marker-end="url(#arrowhead)" />
+  
+  <line x1="440" y1="120" x2="440" y2="240" stroke="#666" stroke-width="1.5" marker-end="url(#arrowhead)" />
+  
+  <line x1="340" y1="280" x2="210" y2="280" stroke="#666" stroke-width="1.5" marker-end="url(#arrowhead)" />
+  
+  <line x1="125" y1="240" x2="125" y2="120" stroke="#666" stroke-width="1.5" marker-end="url(#arrowhead)" />
+</svg>

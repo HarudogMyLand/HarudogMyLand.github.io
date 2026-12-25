@@ -9,6 +9,11 @@ tags:
   - MIPS
 columns:
   - computer-organization
+reading_id: co-mips-notes
+topics: [computer-science]
+series: computer-organization
+series_order: 4
+takeaways: ["课下"]
 ---
 
 ## 课下

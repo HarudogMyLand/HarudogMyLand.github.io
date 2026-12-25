@@ -9,6 +9,11 @@ tags:
 columns:
   - macroeconomics
 mathjax: true
+reading_id: macroeconomics-11
+topics: [economics]
+series: macroeconomics
+series_order: 11
+takeaways: ["稳态下的产出", "技术进步的因素", "案例解读"]
 ---
 
 技术进步增加社会生产力，有的进步提升产出水平、有的提升产品之类，有的产生新产品，还有的增加产品种类。无论如何，技术进步使得消费者能够享受更多服务。

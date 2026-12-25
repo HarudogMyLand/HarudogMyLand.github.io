@@ -11,6 +11,11 @@ tags:
 columns:
   - financial-engineering
 mathjax: true
+reading_id: financial-engineering-cheatsheet-3
+topics: [finance]
+series: financial-engineering-review
+series_order: 3
+takeaways: ["定价"]
 ---
 
 1. 远期合约中规定的未来交易价格被称为交易价格

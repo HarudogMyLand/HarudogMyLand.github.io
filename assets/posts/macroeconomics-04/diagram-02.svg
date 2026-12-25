@@ -1,0 +1,55 @@
+<svg width="600" height="500" viewBox="0 0 600 500" xmlns="http://www.w3.org/2000/svg">
+  <!-- 定义箭头标记 -->
+  <defs>
+    <!-- 坐标轴箭头 -->
+    <marker id="axisArrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="black" />
+    </marker>
+    <!-- 移动指示箭头 (蓝色风格) -->
+    <marker id="shiftArrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#4472C4" />
+    </marker>
+  </defs>
+  <!-- 背景 -->
+  <rect width="100%" height="100%" fill="white" />
+  <!-- 1. 坐标轴 -->
+  <!-- Y轴: Interest rate i -->
+  <line x1="60" y1="450" x2="60" y2="50" stroke="black" stroke-width="1.5" marker-end="url(#axisArrow)" />
+  <!-- X轴: Money M -->
+  <line x1="60" y1="450" x2="560" y2="450" stroke="black" stroke-width="1.5" marker-end="url(#axisArrow)" />
+  <!-- 轴标签 -->
+  <text x="45" y="250" font-family="Arial, sans-serif" font-size="14" font-weight="bold" transform="rotate(-90, 45, 250)" text-anchor="middle">Interest rate, i</text>
+  <text x="560" y="475" font-family="Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="end">Money, M</text>
+  <!-- 2. 货币供给线 (Vertical Lines) - 蓝色 -->
+  <!-- Ms (左侧) x=220 -->
+  <line x1="220" y1="50" x2="220" y2="450" stroke="#4472C4" stroke-width="2" />
+  <text x="230" y="60" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#4472C4" font-style="italic">M<tspan dy="-5" font-size="10">s</tspan></text>
+  <!-- Ms' (右侧) x=340 -->
+  <line x1="340" y1="50" x2="340" y2="450" stroke="#4472C4" stroke-width="2" />
+  <text x="350" y="60" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#4472C4" font-style="italic">M<tspan dy="-5" font-size="10">s'</tspan></text>
+  <!-- 3. 货币需求曲线 Md (Teal色) -->
+  <!-- 经过计算的贝塞尔曲线，确保经过点(220, 279)和(340, 351) -->
+  <!-- Start(140, 50) Control(140, 380) End(540, 380) -->
+  <path d="M 140 50 Q 140 380 540 380" fill="none" stroke="#006666" stroke-width="2.5" />
+  <text x="500" y="370" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#006666" font-style="italic">M<tspan dy="-5" font-size="10">d</tspan></text>
+  <!-- 4. 虚线投影与均衡点 -->
+  <!-- 均衡点 A (220, 279) -->
+  <!-- 水平虚线 i -->
+  <line x1="60" y1="279" x2="220" y2="279" stroke="#666" stroke-width="1" stroke-dasharray="5,5" />
+  <text x="50" y="284" font-family="Arial, sans-serif" font-size="14" font-style="italic" text-anchor="end">i</text>
+  <!-- 底部标签 M -->
+  <text x="220" y="470" font-family="Arial, sans-serif" font-size="14" font-style="italic" text-anchor="middle">M</text>
+  <!-- 均衡点 A' (340, 351) -->
+  <!-- 水平虚线 i' -->
+  <line x1="60" y1="351" x2="340" y2="351" stroke="#666" stroke-width="1" stroke-dasharray="5,5" />
+  <text x="50" y="356" font-family="Arial, sans-serif" font-size="14" font-style="italic" text-anchor="end">i'</text>
+  <!-- 底部标签 M' -->
+  <text x="340" y="470" font-family="Arial, sans-serif" font-size="14" font-style="italic" text-anchor="middle">M'</text>
+  <!-- 交点圆点 -->
+  <circle cx="220" cy="279" r="4" fill="black" />
+  <text x="230" y="275" font-family="Arial, sans-serif" font-size="14" font-weight="bold">A</text>
+  <circle cx="340" cy="351" r="4" fill="black" />
+  <text x="350" y="345" font-family="Arial, sans-serif" font-size="14" font-weight="bold">A'</text>
+  <!-- 5. 移动指示箭头 (Shift Arrow) -->
+  <line x1="240" y1="100" x2="310" y2="100" stroke="#4472C4" stroke-width="2" marker-end="url(#shiftArrow)" />
+</svg>

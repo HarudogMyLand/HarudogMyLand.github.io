@@ -1,0 +1,28 @@
+<svg width="600" height="450" viewBox="0 0 600 450" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="red" />
+    </marker>
+  </defs>
+  <!-- 坐标轴 -->
+  <line x1="60" y1="380" x2="60" y2="40" stroke="black" stroke-width="2" />
+  <line x1="60" y1="380" x2="550" y2="380" stroke="black" stroke-width="2" />
+  <text x="40" y="50" font-family="Arial" font-size="14">Real Interest rate, r</text>
+  <text x="520" y="410" font-family="Arial" font-size="14">Output, Y</text>
+  <!-- LM 曲线 (水平) -->
+  <line x1="60" y1="200" x2="500" y2="200" stroke="blue" stroke-width="3" />
+  <text x="510" y="205" font-family="Arial" font-size="14" fill="blue" font-weight="bold">LM (r = r̄)</text>
+  <!-- 原始 IS 曲线 -->
+  <line x1="150" y1="80" x2="450" y2="350" stroke="black" stroke-width="2.5" />
+  <text x="460" y="340" font-family="Arial" font-size="14">IS (x)</text>
+  <!-- 移动后的 IS 曲线 (左移) -->
+  <line x1="80" y1="80" x2="380" y2="350" stroke="red" stroke-width="2.5" stroke-dasharray="5,5" />
+  <text x="280" y="370" font-family="Arial" font-size="14" fill="red">IS (x' > x)</text>
+  <!-- 移动箭头 -->
+  <line x1="320" y1="230" x2="250" y2="230" stroke="red" stroke-width="2" marker-end="url(#arrow)" />
+  <!-- 均衡点 -->
+  <circle cx="283" cy="200" r="4" fill="red" />
+  <text x="270" y="190" font-family="Arial" font-size="12">A'</text>
+  <circle cx="316" cy="200" r="4" fill="black" />
+  <text x="320" y="190" font-family="Arial" font-size="12">A</text>
+</svg>

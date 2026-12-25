@@ -1,0 +1,44 @@
+<svg width="600" height="550" viewBox="0 0 600 550" xmlns="http://www.w3.org/2000/svg">
+  <!-- 背景：白色 -->
+  <rect width="100%" height="100%" fill="white" />
+  <!-- 定义字体样式 -->
+  <style>
+    .axis-label { font-family: Arial, sans-serif; font-size: 14px; font-weight: bold; fill: #333; }
+    .label-text { font-family: Arial, sans-serif; font-size: 14px; fill: #333; }
+    .curve-label { font-family: Arial, sans-serif; font-size: 14px; font-weight: bold; fill: #8B0000; }
+    .point-label { font-family: Arial, sans-serif; font-size: 14px; font-weight: bold; font-style: italic; fill: #000; }
+  </style>
+  <!-- 坐标系 -->
+  <!-- Y轴 -->
+  <line x1="60" y1="500" x2="60" y2="50" stroke="black" stroke-width="1" />
+  <!-- X轴 -->
+  <line x1="60" y1="500" x2="550" y2="500" stroke="black" stroke-width="1" />
+  <!-- 轴标签 -->
+  <!-- Y轴标签 (旋转) -->
+  <text x="50" y="300" transform="rotate(-90, 40, 300)" class="axis-label" text-anchor="middle">D, Z</text>
+  <!-- X轴标签 -->
+  <text x="305" y="540" class="axis-label" text-anchor="middle">Output, Y</text>
+  <!-- 45度线 (Y=Z) -->
+  <!-- 起点(60, 500) 终点(510, 50) -> 确保是正方形比例的对角线 -->
+  <line x1="60" y1="500" x2="510" y2="50" stroke="#555555" stroke-width="1.5" />
+  <!-- 45度角标识 -->
+  <path d="M100,500 A40,40 0 0,0 90,470" fill="none" stroke="#555" stroke-width="1" stroke-dasharray="2,2" />
+  <text x="105" y="490" class="label-text" font-size="12px">45°</text>
+  <!-- 需求曲线 ZZ (红色) -->
+  <!-- 设定经过均衡点 A(300, 260) -->
+  <!-- 使用贝塞尔曲线模拟轻微的弧度，或者直线。这里使用微弧线以贴近原图 -->
+  <!-- 起点 (60, 340) -> 均衡点 (300, 260) -> 终点 (540, 150) -->
+  <path d="M 60 340 Q 300 260 540 120" fill="none" stroke="#8B0000" stroke-width="2.5" />
+  <!-- 曲线标签 (Demand ZZ) -->
+  <text x="545" y="140" class="curve-label" text-anchor="start">Demand</text>
+  <text x="545" y="160" class="curve-label" text-anchor="start">ZZ</text>
+  <!-- 均衡点 A -->
+  <!-- 坐标计算：在45度线上，x=300时，y=500-(300-60)=260 -->
+  <circle cx="330" cy="230" r="4" fill="black" />
+  <text x="330" y="220" class="point-label" text-anchor="middle">A</text>
+  <!-- 虚线辅助线 -->
+  <!-- 垂直向下指引到 Y -->
+  <line x1="330" y1="240" x2="330" y2="500" stroke="#666" stroke-width="1" stroke-dasharray="5,5" />
+  <!-- X轴上的点标签 Y -->
+  <text x="310" y="520" class="point-label" text-anchor="middle">Y</text>
+</svg>

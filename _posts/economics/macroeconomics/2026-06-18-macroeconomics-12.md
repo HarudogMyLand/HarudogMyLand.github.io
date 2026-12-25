@@ -9,6 +9,10 @@ tags:
 columns:
   - macroeconomics
 mathjax: true
+reading_id: macroeconomics-12
+topics: [economics]
+series: macroeconomics
+series_order: 12
 ---
 
 首先，我们先来补充一下构造技术进步的方法。这个方法来自于罗伯特·索洛。他假定生产要素由边际产出来支付。

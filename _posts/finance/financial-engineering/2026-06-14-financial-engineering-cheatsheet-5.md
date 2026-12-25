@@ -11,6 +11,11 @@ tags:
 columns:
   - financial-engineering
 mathjax: true
+reading_id: financial-engineering-cheatsheet-5
+topics: [finance]
+series: financial-engineering-review
+series_order: 5
+takeaways: ["Cheat Sheet", "解读", "利率风险管理"]
 ---
 
 ## ## Cheat Sheet

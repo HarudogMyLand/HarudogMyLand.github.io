@@ -1,0 +1,56 @@
+<svg width="800" height="520" viewBox="0 0 800 520" xmlns="http://www.w3.org/2000/svg">
+  <!-- 背景 -->
+  <rect width="800" height="520" fill="white"/>
+  <!-- 坐标轴（原点在左下） -->
+  <line x1="120" y1="420" x2="120" y2="80" stroke="#000" stroke-width="2"/>
+  <line x1="120" y1="420" x2="720" y2="420" stroke="#000" stroke-width="2"/>
+  <!-- 坐标轴箭头 -->
+  <polygon points="120,60 114,74 126,74" fill="#000"/>
+  <polygon points="740,420 726,414 726,426" fill="#000"/>
+  <!-- 坐标轴文字 -->
+  <text x="40" y="260" transform="rotate(-90 40,260)" font-size="16">
+    实际工资 W/P
+  </text>
+  <text x="680" y="460" font-size="16">
+    失业率 u
+  </text>
+  <!-- PS 水平线 -->
+  <line x1="120" y1="260" x2="720" y2="260" stroke="#000" stroke-width="2"/>
+  <text x="730" y="265" font-size="14">PS</text>
+  <!-- WS 曲线（明确经过 A） -->
+  <!-- A = (300,260) -->
+  <path d="M200 180
+           C 250 220, 280 245, 300 260
+           C 360 300, 460 360, 620 400"
+        fill="none" stroke="#888" stroke-width="2"/>
+  <text x="630" y="405" font-size="14" fill="#888">WS</text>
+  <!-- WS' 曲线（明确经过 A'） -->
+  <!-- A' = (420,260) -->
+  <path d="M260 130
+           C 330 200, 380 235, 420 260
+           C 500 310, 600 350, 700 380"
+        fill="none" stroke="#000" stroke-width="2.5"/>
+  <text x="710" y="385" font-size="14">WS′</text>
+  <!-- A 点 -->
+  <circle cx="300" cy="260" r="4" fill="#000"/>
+  <text x="285" y="245" font-size="14">A</text>
+  <!-- A' 点 -->
+  <circle cx="420" cy="260" r="4" fill="#000"/>
+  <text x="405" y="245" font-size="14">A′</text>
+  <!-- 垂直虚线到 x 轴 -->
+  <line x1="300" y1="260" x2="300" y2="420"
+        stroke="#000" stroke-dasharray="6,6"/>
+  <line x1="420" y1="260" x2="420" y2="420"
+        stroke="#000" stroke-dasharray="6,6"/>
+  <!-- u_n 与 u_n' -->
+  <text x="285" y="445" font-size="14">uₙ</text>
+  <text x="405" y="445" font-size="14">uₙ′</text>
+  <!-- WS 上移箭头 -->
+  <line x1="260" y1="190" x2="260" y2="150" stroke="#000" stroke-width="2"/>
+  <polygon points="260,140 254,152 266,152" fill="#000"/>
+  <!-- 标题 -->
+  <text x="400" y="40" text-anchor="middle"
+        font-size="18" font-weight="bold">
+    失业救济金和自然失业率
+  </text>
+</svg>

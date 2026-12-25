@@ -9,6 +9,11 @@ tags:
 columns:
   - microeconomics
 mathjax: true
+reading_id: microeconomics-06
+topics: [economics]
+series: microeconomics
+series_order: 6
+takeaways: ["个体加总到整体规律"]
 ---
 
 在前几节中，我们一直聚焦于单个消费者的决策：他的偏好、他的预算、他的最优选择。现在，是时候将镜头拉远，把这些个体汇聚起来，看看他们共同构成了什么。当无数消费者的选择叠加在一起，就形成了我们每天都置身其中的**市场**。从个体到市场，这不是简单的加总，其中涌现出了新的规律和现象。

@@ -10,6 +10,10 @@ tags:
 columns:
   - computer-organization
 mathjax: true
+reading_id: co-p1-reflection
+topics: [computer-science]
+series: computer-organization
+series_order: 5
 ---
 
 2025.10.21

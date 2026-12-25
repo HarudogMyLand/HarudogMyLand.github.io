@@ -10,6 +10,11 @@ tags:
 columns:
   - financial-engineering
 mathjax: true
+reading_id: financial-engineering-04
+topics: [finance]
+series: financial-engineering
+series_order: 4
+takeaways: ["1. 金融风险与套期保值", "2. 多头套保与空头套保", "3. 完美与不完美套保"]
 ---
 
 ## 学习目标

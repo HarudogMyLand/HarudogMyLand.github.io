@@ -10,6 +10,11 @@ tags:
 columns:
   - financial-engineering
 mathjax: true
+reading_id: financial-engineering-01
+topics: [finance]
+series: financial-engineering
+series_order: 1
+takeaways: ["1. 金融工程的含义", "2. 金融工程的功能", "3. 金融衍生工具的基本构件"]
 ---
 
 ## 学习目标

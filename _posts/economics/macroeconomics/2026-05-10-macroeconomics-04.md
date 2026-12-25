@@ -9,6 +9,11 @@ tags:
 columns:
   - macroeconomics
 mathjax: true
+reading_id: macroeconomics-04
+topics: [economics]
+series: macroeconomics
+series_order: 4
+takeaways: ["货币市场", "债券和利率", "均衡下的利率"]
 ---
 
 我们转向另一个领域：利率是怎么确定的？很明显这与金融市场相关。金融市场极其复杂，因此必须将其简化。研究金融市场的目的就是为了更好的理解央行是怎么确定利率的。
@@ -36,44 +41,11 @@ $$
 
 名义GDP增加的情况下
 
-<svg width="600" height="500" viewBox="0 0 600 500" xmlns="http://www.w3.org/2000/svg">
-  <!-- 定义箭头标记 -->
-  <defs>
-    <!-- 坐标轴箭头 -->
-    <marker id="axisArrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
-      <path d="M0,0 L0,6 L9,3 z" fill="black" />
-    </marker>
-    <!-- 移动指示箭头 -->
-    <marker id="moveArrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
-      <path d="M0,0 L0,6 L9,3 z" fill="black" />
-    </marker>
-  </defs>
-  <!-- 背景 -->
-  <rect width="100%" height="100%" fill="white" />
-  <!-- 1. 坐标轴 -->
-  <!-- Y轴: Interest rate i -->
-  <line x1="60" y1="450" x2="60" y2="50" stroke="black" stroke-width="1.5" marker-end="url(#axisArrow)" />
-  <!-- X轴: Money M -->
-  <line x1="60" y1="450" x2="560" y2="450" stroke="black" stroke-width="1.5" marker-end="url(#axisArrow)" />
-  <!-- 轴标签 -->
-  <text x="45" y="250" font-family="Arial, sans-serif" font-size="14" transform="rotate(-90, 45, 250)" text-anchor="middle">Interest rate, i</text>
-  <text x="560" y="475" font-family="Arial, sans-serif" font-size="14" text-anchor="end">Money, M</text>
-  <!-- 2. 需求曲线 (向下倾斜) -->
-  <!-- 曲线 Md (左侧) -->
-  <!-- 使用贝塞尔曲线 (Q) 模拟弧度 -->
-  <path d="M 130 50 Q 140 350 420 420" fill="none" stroke="black" stroke-width="2" />
-  <!-- 曲线 Md' (右侧，移动后) -->
-  <path d="M 230 50 Q 240 350 520 420" fill="none" stroke="black" stroke-width="2" />
-  <!-- 5. 曲线标签 -->
-  <!-- Md 标签 -->
-  <text x="360" y="380" font-family="Arial, sans-serif" font-size="14" font-weight="bold">Md</text>
-  <text x="360" y="400" font-family="Arial, sans-serif" font-size="12">(for nominal</text>
-  <text x="360" y="415" font-family="Arial, sans-serif" font-size="12">income $Y)</text>
-  <!-- Md' 标签 -->
-  <text x="460" y="350" font-family="Arial, sans-serif" font-size="14" font-weight="bold">Md'</text>
-  <text x="460" y="370" font-family="Arial, sans-serif" font-size="12">(for</text>
-  <text x="460" y="385" font-family="Arial, sans-serif" font-size="12">$Y' > $Y)</text>
-</svg>
+
+
+{% include figure.html src="/assets/posts/macroeconomics-04/diagram-01.svg" alt="货币需求的变化" caption="货币需求的变化" %}
+
+
 
 在这个图中，我们看到名义GDP $$\$Y$$[^3] 变大了，这意味着交易变多了，支出变多了，需要更多货币用于交易。
 
@@ -85,116 +57,19 @@ $$
 
 我们假定央行决定进行**扩张性货币政策**，发行更多的货币。这种情况下，如果要保持原有均衡，就需要降低利率。[^4]
 
-<svg width="600" height="500" viewBox="0 0 600 500" xmlns="http://www.w3.org/2000/svg">
-  <!-- 定义箭头标记 -->
-  <defs>
-    <!-- 坐标轴箭头 -->
-    <marker id="axisArrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
-      <path d="M0,0 L0,6 L9,3 z" fill="black" />
-    </marker>
-    <!-- 移动指示箭头 (蓝色风格) -->
-    <marker id="shiftArrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
-      <path d="M0,0 L0,6 L9,3 z" fill="#4472C4" />
-    </marker>
-  </defs>
-  <!-- 背景 -->
-  <rect width="100%" height="100%" fill="white" />
-  <!-- 1. 坐标轴 -->
-  <!-- Y轴: Interest rate i -->
-  <line x1="60" y1="450" x2="60" y2="50" stroke="black" stroke-width="1.5" marker-end="url(#axisArrow)" />
-  <!-- X轴: Money M -->
-  <line x1="60" y1="450" x2="560" y2="450" stroke="black" stroke-width="1.5" marker-end="url(#axisArrow)" />
-  <!-- 轴标签 -->
-  <text x="45" y="250" font-family="Arial, sans-serif" font-size="14" font-weight="bold" transform="rotate(-90, 45, 250)" text-anchor="middle">Interest rate, i</text>
-  <text x="560" y="475" font-family="Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="end">Money, M</text>
-  <!-- 2. 货币供给线 (Vertical Lines) - 蓝色 -->
-  <!-- Ms (左侧) x=220 -->
-  <line x1="220" y1="50" x2="220" y2="450" stroke="#4472C4" stroke-width="2" />
-  <text x="230" y="60" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#4472C4" font-style="italic">M<tspan dy="-5" font-size="10">s</tspan></text>
-  <!-- Ms' (右侧) x=340 -->
-  <line x1="340" y1="50" x2="340" y2="450" stroke="#4472C4" stroke-width="2" />
-  <text x="350" y="60" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#4472C4" font-style="italic">M<tspan dy="-5" font-size="10">s'</tspan></text>
-  <!-- 3. 货币需求曲线 Md (Teal色) -->
-  <!-- 经过计算的贝塞尔曲线，确保经过点(220, 279)和(340, 351) -->
-  <!-- Start(140, 50) Control(140, 380) End(540, 380) -->
-  <path d="M 140 50 Q 140 380 540 380" fill="none" stroke="#006666" stroke-width="2.5" />
-  <text x="500" y="370" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#006666" font-style="italic">M<tspan dy="-5" font-size="10">d</tspan></text>
-  <!-- 4. 虚线投影与均衡点 -->
-  <!-- 均衡点 A (220, 279) -->
-  <!-- 水平虚线 i -->
-  <line x1="60" y1="279" x2="220" y2="279" stroke="#666" stroke-width="1" stroke-dasharray="5,5" />
-  <text x="50" y="284" font-family="Arial, sans-serif" font-size="14" font-style="italic" text-anchor="end">i</text>
-  <!-- 底部标签 M -->
-  <text x="220" y="470" font-family="Arial, sans-serif" font-size="14" font-style="italic" text-anchor="middle">M</text>
-  <!-- 均衡点 A' (340, 351) -->
-  <!-- 水平虚线 i' -->
-  <line x1="60" y1="351" x2="340" y2="351" stroke="#666" stroke-width="1" stroke-dasharray="5,5" />
-  <text x="50" y="356" font-family="Arial, sans-serif" font-size="14" font-style="italic" text-anchor="end">i'</text>
-  <!-- 底部标签 M' -->
-  <text x="340" y="470" font-family="Arial, sans-serif" font-size="14" font-style="italic" text-anchor="middle">M'</text>
-  <!-- 交点圆点 -->
-  <circle cx="220" cy="279" r="4" fill="black" />
-  <text x="230" y="275" font-family="Arial, sans-serif" font-size="14" font-weight="bold">A</text>
-  <circle cx="340" cy="351" r="4" fill="black" />
-  <text x="350" y="345" font-family="Arial, sans-serif" font-size="14" font-weight="bold">A'</text>
-  <!-- 5. 移动指示箭头 (Shift Arrow) -->
-  <line x1="240" y1="100" x2="310" y2="100" stroke="#4472C4" stroke-width="2" marker-end="url(#shiftArrow)" />
-</svg>
+
+
+{% include figure.html src="/assets/posts/macroeconomics-04/diagram-02.svg" alt="货币供给变化与利率" caption="货币供给变化与利率" %}
+
+
 
 在经济变热的情况下，名义GDP上升了，此时我们知道 $$M^d$$ 曲线右移，如果央行 Do Nothing，利率就要自动上升。
 
-<svg width="600" height="500" viewBox="0 0 600 500" xmlns="http://www.w3.org/2000/svg">
-  <!-- 定义箭头标记 -->
-  <defs>
-    <!-- 坐标轴箭头 -->
-    <marker id="axisArrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
-      <path d="M0,0 L0,6 L9,3 z" fill="black" />
-    </marker>
-    <!-- 移动指示箭头 (绿色风格) -->
-    <marker id="shiftArrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
-      <path d="M0,0 L0,6 L9,3 z" fill="#008080" />
-    </marker>
-  </defs>
-  <!-- 背景 -->
-  <rect width="100%" height="100%" fill="white" />
-  <!-- 1. 坐标轴 -->
-  <!-- Y轴: Interest rate i -->
-  <line x1="60" y1="450" x2="60" y2="50" stroke="black" stroke-width="1.5" marker-end="url(#axisArrow)" />
-  <!-- X轴: Money M -->
-  <line x1="60" y1="450" x2="560" y2="450" stroke="black" stroke-width="1.5" marker-end="url(#axisArrow)" />
-  <!-- 轴标签 -->
-  <text x="45" y="250" font-family="Arial, sans-serif" font-size="14" font-weight="bold" transform="rotate(-90, 45, 250)" text-anchor="middle">Interest rate, i</text>
-  <text x="300" y="490" font-family="Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="middle">Money, M</text>
-  <!-- 2. 货币供给线 (Vertical Line) - 深蓝色 -->
-  <!-- Ms 固定在 x=300 -->
-  <line x1="300" y1="40" x2="300" y2="450" stroke="#204a87" stroke-width="2" />
-  <text x="310" y="50" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#204a87" font-style="italic">M<tspan dy="-5" font-size="10">s</tspan></text>
-  <!-- 底部标签 M -->
-  <text x="300" y="470" font-family="Arial, sans-serif" font-size="14" font-style="italic" text-anchor="middle">M</text>
-  <!-- 3. 货币需求曲线 (Curves) - 蓝绿色 (Teal) -->
-  <!-- Md (原始曲线 - 下方) -->
-  <!-- 经过点 A(300, 320) -->
-  <path d="M 160 50 Q 180 350 500 400" fill="none" stroke="#699c9c" stroke-width="2.5" />
-  <text x="440" y="380" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#699c9c" font-style="italic">M<tspan dy="-5" font-size="10">d</tspan></text>
-  <!-- Md' (新曲线 - 上方) -->
-  <!-- 经过点 A'(300, 180) -->
-  <path d="M 240 40 Q 260 340 540 390" fill="none" stroke="#006666" stroke-width="2.5" />
-  <text x="500" y="360" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#006666" font-style="italic">M<tspan dy="-5" font-size="10">d</tspan>'</text>
-  <text x="500" y="380" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="black">($Y' > $Y)</text>
-  <!-- 4. 均衡点与虚线投影 -->
-  <!-- 均衡点 A (300, 320) - 低利率 -->
-  <line x1="60" y1="320" x2="300" y2="320" stroke="#666" stroke-width="1" stroke-dasharray="5,5" />
-  <text x="50" y="325" font-family="Arial, sans-serif" font-size="14" font-style="italic" text-anchor="end">i</text>
-  <circle cx="300" cy="320" r="4" fill="black" />
-  <text x="310" y="320" font-family="Arial, sans-serif" font-size="14" font-weight="bold">A</text>
-  <!-- 均衡点 A' (300, 180) - 高利率 -->
-  <line x1="60" y1="245" x2="300" y2="245" stroke="#666" stroke-width="1" stroke-dasharray="5,5" />
-  <text x="50" y="250" font-family="Arial, sans-serif" font-size="14" font-style="italic" text-anchor="end">i'</text>
-  <circle cx="300" cy="245" r="4" fill="black" />
-  <text x="310" y="245" font-family="Arial, sans-serif" font-size="14" font-weight="bold">A'</text>
-  <!-- 5. 移动指示箭头 (Shift Arrow) -->
-  <line x1="180" y1="80" x2="250" y2="80" stroke="#008080" stroke-width="2" marker-end="url(#shiftArrow)" />
-</svg>
+
+
+{% include figure.html src="/assets/posts/macroeconomics-04/diagram-03.svg" alt="名义收入增加时的货币需求与利率" caption="名义收入增加时的货币需求与利率" %}
+
+
 
 这不行，央行正在试图调节 $$m$$ ，一种方法是使用直升机撒钱，央行直接向公众发放货币以刺激消费：刺激流动性的需求。
 

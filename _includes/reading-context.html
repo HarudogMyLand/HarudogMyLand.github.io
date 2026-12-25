@@ -1,0 +1,5 @@
+{%- capture r_lang -%}{%- include document-language.html document=page -%}{%- endcapture -%}
+{%- assign r_text = site.data.reading_i18n[r_lang] | default: site.data.reading_i18n.en -%}
+{%- assign r_suffix = '' -%}{%- if r_lang == 'zh-CN' -%}{%- assign r_suffix = '-CN' -%}{%- endif -%}
+{%- include language-posts.html posts=site.posts -%}
+{%- assign r_posts = language_posts -%}

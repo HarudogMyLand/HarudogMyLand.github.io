@@ -1,0 +1,51 @@
+<svg width="600" height="500" viewBox="0 0 600 500" xmlns="http://www.w3.org/2000/svg">
+  <!-- 定义：箭头 -->
+  <defs>
+    <!-- 蓝色轴箭头 -->
+    <marker id="arrowBlue" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#4472C4" />
+    </marker>
+    <!-- 绿色指示箭头 -->
+    <marker id="arrowGreen" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#548235" />
+    </marker>
+  </defs>
+  <!-- 背景 -->
+  <rect width="100%" height="100%" fill="white" />
+<text x="300" y="30" font-family="Arial, sans-serif" font-size="20" font-weight="bold" fill="#000" text-anchor="middle">
+    需求下降的影响
+  </text>
+  <!-- 1. 坐标轴 (蓝色) -->
+  <!-- Y轴 -->
+  <line x1="50" y1="450" x2="50" y2="30" stroke="#4472C4" stroke-width="2" marker-end="url(#arrowBlue)" />
+  <!-- X轴 -->
+  <line x1="50" y1="450" x2="570" y2="450" stroke="#4472C4" stroke-width="2" marker-end="url(#arrowBlue)" />
+  <!-- 轴标签 -->
+  <text x="10" y="40" font-family="Arial, sans-serif" font-size="16" fill="#000">Y,Z</text>
+  <text x="560" y="480" font-family="Arial, sans-serif" font-size="16" fill="#000">Y</text>
+  <!-- 2. 45度线 (灰蓝色) -->
+  <!-- 起点(50,450) 终点(450,50) -->
+  <line x1="50" y1="450" x2="450" y2="50" stroke="#8EA9DB" stroke-width="1.5" />
+  <!-- 3. 需求曲线 Z (红色) -->
+  <!-- Z0 (初始高位) -->
+  <!-- 假设交点在 (380, 120)，斜率0.5。起点计算: y - 120 = 0.5(x - 380) => 当x=50, y=285 -->
+  <line x1="50" y1="285" x2="480" y2="70" stroke="#C00000" stroke-width="2.5" />
+  <text x="490" y="80" font-family="Arial, sans-serif" font-size="16" fill="#000">Z₀</text>
+  <!-- Z1 (下降后低位) -->
+  <!-- 向下平移约 70px。起点 (50, 355) -->
+  <line x1="50" y1="355" x2="480" y2="140" stroke="#C00000" stroke-width="2.5" />
+  <text x="490" y="150" font-family="Arial, sans-serif" font-size="16" fill="#000">Z₁</text>
+  <!-- 4. 垂直辅助线 (Y0 和 Y1) -->
+  <!-- 均衡点0: (380, 120) -->
+  <line x1="380" y1="120" x2="380" y2="450" stroke="#4472C4" stroke-width="1" />
+  <!-- 均衡点1: Z1与45度线交点。450-y = x-50 => x+y=500. Z1方程: y = -0.5x + 380. 解得 x=240, y=260 -->
+  <line x1="240" y1="260" x2="240" y2="450" stroke="#4472C4" stroke-width="1" />
+  <!-- 5. 绿色指示箭头 -->
+  <!-- 向下箭头 (Z0 -> Z1) -->
+  <line x1="400" y1="130" x2="400" y2="175" stroke="#548235" stroke-width="2" marker-end="url(#arrowGreen)" />
+  <!-- 向左箭头 (Y0 -> Y1) -->
+  <line x1="370" y1="470" x2="250" y2="470" stroke="#548235" stroke-width="2" marker-end="url(#arrowGreen)" />
+  <!-- 6. 底部标签 -->
+  <text x="375" y="480" font-family="Arial, sans-serif" font-size="16" fill="#000">Y₀</text>
+  <text x="235" y="480" font-family="Arial, sans-serif" font-size="16" fill="#000">Y₁</text>
+</svg>

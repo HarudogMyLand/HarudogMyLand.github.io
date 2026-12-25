@@ -10,6 +10,11 @@ tags:
 columns:
   - financial-engineering
 mathjax: true
+reading_id: financial-engineering-05
+topics: [finance]
+series: financial-engineering
+series_order: 5
+takeaways: ["1. 股指期货", "2. 股指期货套保", "3. 外汇远期"]
 ---
 
 ## 学习目标

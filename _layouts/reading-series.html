@@ -1,0 +1,21 @@
+---
+layout: archive
+---
+{% include reading-context.html %}
+{% assign current_series = site.data.reading.series | where: 'key', page.series_key | first %}
+{% assign chapters = r_posts | where: 'series', page.series_key | sort: 'series_order' %}
+{% assign parent_topic = site.data.reading.topics | where: 'key', current_series.topic | first %}
+<div class="blog-theme-toolbar">{% include blog-theme-picker.html id="reading-series-theme" %}</div>
+<div class="reading-room">
+  {% include reading-links.html %}
+  <header class="reading-header">
+    <p class="reading-kicker"><a href="{{ '/topics/' | append: parent_topic.key | append: r_suffix | append: '/' | relative_url }}">{{ parent_topic.title[r_lang] | default: parent_topic.title.en }}</a> / {{ chapters.size }} {{ r_text.chapters }}</p>
+    <h1>{{ current_series.title[r_lang] | default: current_series.title.en }}</h1>
+    <p>{{ current_series.description[r_lang] | default: current_series.description.en }}</p>
+    <p class="reading-audience"><strong>{{ r_text.audience }}</strong> · {{ current_series.audience[r_lang] | default: current_series.audience.en }}</p>
+  </header>
+  {% if chapters.size > 0 %}
+  <section class="reading-section"><h2>{{ r_text.contents }}</h2><ol class="reading-chapters">{% for chapter in chapters %}<li>{% include reading-post-card.html post=chapter %}</li>{% endfor %}</ol></section>
+  {% include reading-related.html series=current_series.key %}
+  {% else %}<p class="reading-empty">{{ r_text.empty }}</p>{% endif %}
+</div>

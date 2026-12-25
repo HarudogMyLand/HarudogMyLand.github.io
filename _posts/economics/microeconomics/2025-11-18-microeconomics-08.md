@@ -9,6 +9,10 @@ tags:
 columns:
   - microeconomics
 mathjax: true
+reading_id: microeconomics-08
+topics: [economics]
+series: microeconomics
+series_order: 8
 ---
 
 在上一章，我们详细考察了厂商的生产技术和成本结构。厂商知道了生产一定产量的最低成本是多少。但一个更根本的问题是：**它究竟应该生产多少？** 生产多少才能让利润最大？这个问题将我们引入市场理论。当然，另一个视角来看，这一部分也可称为生产者理论II。

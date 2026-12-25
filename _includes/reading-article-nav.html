@@ -1,0 +1,13 @@
+{% include reading-context.html %}
+<nav class="reading-article-topics" aria-label="{{ r_text.topics }}">
+  {% for key in page.topics %}{% assign article_topic = site.data.reading.topics | where: 'key', key | first %}<a href="{{ '/topics/' | append: key | append: r_suffix | append: '/' | relative_url }}">{{ article_topic.title[r_lang] | default: article_topic.title.en }}</a>{% endfor %}
+</nav>
+{% if page.series %}
+{% assign article_series = site.data.reading.series | where: 'key', page.series | first %}
+{% assign article_chapters = r_posts | where: 'series', page.series | sort: 'series_order' %}
+<nav class="reading-article-series" aria-label="{{ r_text.contents }}">
+  <p><a href="{{ '/series/' | append: page.series | append: r_suffix | append: '/' | relative_url }}">{{ article_series.title[r_lang] | default: article_series.title.en }}</a> <span>· {{ article_chapters.size }} {{ r_text.chapters }}</span></p>
+  <details><summary>{{ r_text.contents }}</summary><ol>{% for chapter in article_chapters %}<li><a href="{{ chapter.url | relative_url }}"{% if chapter.url == page.url %} aria-current="page"{% endif %}>{{ chapter.title }}</a></li>{% endfor %}</ol></details>
+</nav>
+{% endif %}
+{% include reading-preview.html post=page %}

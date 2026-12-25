@@ -9,6 +9,11 @@ tags:
 columns:
   - microeconomics
 mathjax: true
+reading_id: microeconomics-03
+topics: [economics]
+series: microeconomics
+series_order: 3
+takeaways: ["消费者偏好", "效用", "消费者选择"]
 ---
 
 在上一节中，我们明确了消费者的购买能力——也就是预算约束所划定的范围。但在这个范围内，消费者究竟会选择哪一个消费组合？这取决于他的个人口味，或者说偏好。为什么有人愿意省吃俭用只为买一个名牌包，而有人却觉得那是浪费？这背后起作用的，正是我们今天要探讨的消费者偏好理论。
